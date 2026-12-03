@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="2026 年精选游戏开源资源集合：面向独立开发者的中文工具目录。让 AI 动手写功能前，先查到现成的库、插件、引擎内置功能与编辑工具。">
+<title>2026 年精选游戏开源资源集合</title>
+<style>
+/* SECTION: base */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --ink:#1c2430; --sub:#5b6675; --line:#e3e7ec;
+  --brand:#0f6ab4; --brand-ink:#0b5a99; --brand-soft:#e8f2fb;
+  --warn:#8a5a00; --warn-soft:#fdf3e0; --ok:#1c7c46; --ok-soft:#e7f5ec;
+  --radius:10px; --shadow:0 1px 3px rgba(16,24,40,.07);
+}
+html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  line-height:1.65;-webkit-text-size-adjust:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{line-height:1.35;margin:0}
+.min0{min-width:0}
+
+/* SECTION: header */
+.top{position:sticky;top:0;z-index:30;background:var(--panel);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.brand{font-size:1.15rem;font-weight:700;color:var(--ink)}
+.brand:hover{text-decoration:none;color:var(--brand)}
+.tag{color:var(--sub);font-size:.85rem}
+
+/* SECTION: hero + search */
+.hero{padding:22px 0 6px}
+.hero h1{font-size:1.5rem}
+.hero p{color:var(--sub);margin:6px 0 14px;font-size:.95rem}
+.searchbar{display:flex;gap:8px}
+.searchbar input{flex:1;min-width:0;min-height:48px;padding:10px 14px;font-size:16px;
+  border:1.5px solid var(--line);border-radius:var(--radius);background:var(--panel);color:var(--ink)}
+.searchbar input:focus{outline:2px solid var(--brand-soft);border-color:var(--brand)}
+.btn{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--panel);color:var(--ink);font-size:.95rem}
+.btn:hover{border-color:var(--brand)}
+.btn-primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.btn-primary:hover{background:var(--brand-ink)}
+.btn-sm{min-height:36px;padding:4px 12px;font-size:.85rem}
+.examples{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px;align-items:center}
+.examples span{color:var(--sub);font-size:.85rem}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;
+  border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font-size:.88rem}
+.chip:hover{border-color:var(--brand);text-decoration:none}
+.chip .n{color:var(--sub);font-size:.8rem}
+.chip.active{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-ink);font-weight:600}
+
+/* SECTION: category grid */
+.sec-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.sec-title h2{font-size:1.15rem}
+.sec-title .hint{color:var(--sub);font-size:.85rem}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.catcard{display:block;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:12px 14px;color:var(--ink);box-shadow:var(--shadow)}
+.catcard:hover{border-color:var(--brand);text-decoration:none}
+.catcard b{display:flex;justify-content:space-between;gap:8px;font-size:1rem}
+.catcard b .n{color:var(--brand);font-weight:700}
+.catcard span{display:block;color:var(--sub);font-size:.83rem;margin-top:3px}
+
+/* SECTION: filters */
+.filters{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:10px 12px;margin:12px 0;display:grid;gap:8px}
+.frow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.frow .flabel{color:var(--sub);font-size:.85rem;flex:none;width:52px}
+.frow .chips{display:flex;gap:6px;flex-wrap:wrap}
+.listhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
+.listhead h2{font-size:1.15rem}
+.count{color:var(--sub);font-size:.9rem}
+.spacer{flex:1}
+
+/* SECTION: cards */
+.cards{display:grid;gap:10px;padding-bottom:8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 16px;box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card-head h3{font-size:1.05rem}
+.card-head h3 a{color:var(--ink)}
+.badge{flex:none;font-size:.75rem;padding:2px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand-ink)}
+.badge.biz{background:var(--warn-soft);color:var(--warn)}
+.badge.builtin{background:var(--ok-soft);color:var(--ok)}
+.engines{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
+.etag{font-size:.78rem;color:var(--sub);border:1px solid var(--line);border-radius:6px;padding:1px 7px;background:#fafbfc}
+.purpose{margin:6px 0 4px;font-size:.95rem}
+.card details{margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+.card summary{cursor:pointer;color:var(--brand);font-size:.9rem;min-height:36px;display:flex;align-items:center;list-style:none}
+.card summary::-webkit-details-marker{display:none}
+.card summary::before{content:"▸";margin-right:6px;transition:transform .15s}
+.card details[open] summary::before{transform:rotate(90deg)}
+.dblock{margin:8px 0}
+.dblock h4{margin:0 0 2px;font-size:.85rem;color:var(--sub);font-weight:600}
+.dblock p{margin:0;font-size:.93rem}
+.dblock.limit p{background:var(--warn-soft);border-radius:8px;padding:8px 10px}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 14px;margin:8px 0}
+.meta-grid div{font-size:.86rem;color:var(--sub)}
+.meta-grid b{color:var(--ink);font-weight:600}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.card-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.cmp-label{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:.9rem;color:var(--sub);cursor:pointer}
+.cmp-label input{width:18px;height:18px;accent-color:var(--brand)}
+.card-foot .spacer{flex:1}
+.unverified{color:var(--warn);background:var(--warn-soft);border-radius:6px;padding:0 6px;font-size:.85rem}
+
+/* SECTION: empty state */
+.empty{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px;margin:12px 0}
+.empty h3{font-size:1.05rem;margin-bottom:6px}
+.empty p{color:var(--sub);font-size:.92rem;margin:4px 0 10px}
+.empty .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+
+/* SECTION: detail view */
+.detail{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 14px;margin:16px 0;box-shadow:var(--shadow)}
+.detail h1{font-size:1.35rem;margin:6px 0}
+.crumb{font-size:.88rem;color:var(--sub)}
+.detail .dblock p{font-size:.98rem}
+.srcs{font-size:.82rem;color:var(--sub);word-break:break-all}
+.srcs a{word-break:break-all}
+
+/* SECTION: compare */
+.cmp-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
+.cmp-table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.cmp-table th,.cmp-table td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;font-size:.93rem}
+.cmp-table thead th{background:var(--brand-soft);color:var(--brand-ink);font-size:.95rem}
+.cmp-table tbody th{background:#fafbfc;color:var(--sub);font-weight:600;width:130px;font-size:.88rem}
+.cmp-table .row-key td{background:#fffbe8}
+.cmp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cmp-cards{display:none}
+.cmp-item{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:10px}
+.cmp-item h3{font-size:1.05rem;margin-bottom:8px}
+.cmp-field{margin:8px 0}
+.cmp-field h4{margin:0;font-size:.84rem;color:var(--sub)}
+.cmp-field p{margin:2px 0 0;font-size:1rem}
+.cmp-field.key p{background:#fffbe8;border-radius:8px;padding:6px 8px}
+
+/* SECTION: tray + toast */
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--panel);border-top:1px solid var(--line);
+  box-shadow:0 -2px 10px rgba(16,24,40,.08);padding-bottom:env(safe-area-inset-bottom)}
+.tray-in{display:flex;align-items:center;gap:10px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.tray-names{flex:1;min-width:0;font-size:.88rem;color:var(--sub)}
+.tray-names b{color:var(--ink)}
+.tray-actions{display:flex;gap:8px;flex:none}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:50;
+  background:#22303f;color:#fff;padding:9px 16px;border-radius:999px;font-size:.9rem;max-width:86vw;text-align:center}
+body.has-tray{padding-bottom:76px}
+
+/* SECTION: footer */
+.foot{border-top:1px solid var(--line);margin-top:26px;padding:14px 0 20px;color:var(--sub);font-size:.82rem}
+.foot p{margin:3px 0}
+
+/* SECTION: responsive */
+@media (max-width:720px){
+  .hero h1{font-size:1.3rem}
+  .catgrid{grid-template-columns:repeat(2,1fr)}
+  .catcard span{display:none}
+  .cmp-scroll{display:none}
+  .cmp-cards{display:block}
+  .frow .flabel{width:100%}
+  .card{padding:12px 13px}
+  .meta-grid{grid-template-columns:1fr}
+}
+@media (max-width:380px){
+  .catgrid{grid-template-columns:1fr}
+}
+:root{--bg:#f8f8f4;--ink:#182442;--brand:#334ee6;--brand-ink:#2039bb;--brand-soft:#edf0ff;--radius:14px;--shadow:none}
+.wrap{max-width:1240px;overflow-wrap:anywhere}
+.top-in{align-items:center;justify-content:space-between}
+.brand:before{content:"";display:inline-block;width:22px;height:22px;margin-right:9px;vertical-align:-3px;background:conic-gradient(#ed6744 25%,#334ee6 0 50%,#182442 0 75%,#334ee6 0);border-radius:5px}
+.hero{position:relative;margin:22px 0;padding:28px 34% 28px 32px;background:#e8efff;border-radius:20px}
+.hero h1{font-size:clamp(24px,3vw,40px);letter-spacing:-.04em;margin-bottom:18px}
+.route-map{position:absolute;right:3%;top:10%;width:27%;height:80%;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20252%20110%22%20shape-rendering%3D%22crispEdges%22%3E%3Cdefs%3E%3Cpattern%20id%3D%22p%22%20width%3D%2218%22%20height%3D%2218%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M0%2018V0H18%22%20fill%3D%22none%22%20stroke%3D%22%23ccd8ef%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22252%22%20height%3D%22110%22%20fill%3D%22url(%23p)%22%2F%3E%3Cpath%20d%3D%22M40%2066H81V18H171V66H212%22%20stroke%3D%22%23324fee%22%20stroke-width%3D%225%22%20stroke-dasharray%3D%229%204%22%20fill%3D%22none%22%2F%3E%3Crect%20x%3D%22108%22%20y%3D%2236%22%20width%3D%2236%22%20height%3D%2218%22%20fill%3D%22%23243455%22%2F%3E%3Crect%20x%3D%22110%22%20y%3D%2236%22%20width%3D%2232%22%20height%3D%2213%22%20fill%3D%22%238295be%22%2F%3E%3Crect%20x%3D%22108%22%20y%3D%2254%22%20width%3D%2236%22%20height%3D%2218%22%20fill%3D%22%23243455%22%2F%3E%3Crect%20x%3D%22110%22%20y%3D%2254%22%20width%3D%2232%22%20height%3D%2213%22%20fill%3D%22%238295be%22%2F%3E%3Crect%20x%3D%22108%22%20y%3D%2272%22%20width%3D%2236%22%20height%3D%2218%22%20fill%3D%22%23243455%22%2F%3E%3Crect%20x%3D%22110%22%20y%3D%2272%22%20width%3D%2232%22%20height%3D%2213%22%20fill%3D%22%238295be%22%2F%3E%3Cpath%20fill%3D%22%23ef613e%22%20d%3D%22M22%2079V58H27V52H33V47H49V52H55V58H60V79H54V74H46V79H36V74H28V79Z%22%2F%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M31%2057h10v12H31zM46%2057h10v12H46z%22%2F%3E%3Cpath%20fill%3D%22%23192543%22%20d%3D%22M36%2060h5v7h-5zM51%2060h5v7h-5zM210%2042h4v35h-4z%22%2F%3E%3Cpath%20d%3D%22M214%2043h24l-7%208%207%208h-24%22%20fill%3D%22%233253f1%22%2F%3E%3C%2Fsvg%3E") center top/contain no-repeat;display:flex;justify-content:center;align-items:end;font-weight:700}
+.examples .chip{background:transparent;border:0;color:var(--brand-ink);padding:3px 6px}
+.examples .chip:hover{text-decoration:underline}
+.directory{background:white;border:1px solid var(--line);border-radius:14px;padding:12px}
+.directory summary{cursor:pointer;font-weight:700;padding:3px 8px}
+.catgrid{gap:2px;grid-template-columns:1fr;margin-top:8px}
+.catcard{border:none;padding:8px 10px}
+.catcard:hover{background:var(--brand-soft)}
+.catcard b{font-weight:500;font-size:.95rem}
+.catcard>span{display:none}
+.catcard b .n{display:block;color:var(--sub)}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.card{padding:20px;min-width:0}
+.card:hover{border-color:#a9b7ef}
+.card-head{justify-content:space-between}
+.card-head h3{font-size:1.18rem;min-width:0}
+.etag{background:none;border:0;padding:0 5px 0 0;color:var(--brand-ink)}
+.purpose{min-height:3.3em}
+.card-foot>a{background:var(--brand-soft);color:var(--brand-ink);border-color:transparent;font-weight:600}
+main>.searchbar{margin-top:20px}
+.tray-names{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+@media(min-width:901px){
+.directory{float:left;width:226px;margin-right:24px}
+.results{margin-left:250px}
+.results>.sec-title{margin-top:0}
+}
+@media(max-width:760px){
+.cards{grid-template-columns:minmax(0,1fr)}
+.tag,.examples span{display:none}
+.hero{margin:12px 0;padding:16px}
+.hero h1{font-size:clamp(20px,5.7vw,28px);margin:0 0 12px}
+.route-map{position:static;width:100%;height:54px;background-position:left center;align-items:center;justify-content:flex-end;margin-bottom:10px;font-size:14px}
+.examples{gap:2px;justify-content:space-between}
+.examples .chip{font-size:13px;padding:2px}
+.card{padding:16px}
+.directory{padding:8px}
+.purpose{min-height:0}
+.card-foot{gap:6px}
+}
+
+.rights{font-size:.86rem;color:var(--sub);line-height:1.5;margin:6px 0}
+.rights a{text-decoration:underline;text-underline-offset:3px}
+.card-foot{flex-wrap:wrap}
+@media(max-width:480px){.brand{font-size:1rem}.examples{justify-content:flex-start;gap:9px}.card-foot .spacer{display:none}}
+
+.filters[hidden]{display:none}
+.catcard[aria-current="page"]{background:var(--brand-soft);color:var(--brand-ink)}
+.results .filter-toggle{margin-left:auto}
+.results .examples{margin:0 0 10px}
+#app{display:flow-root}
+
+</style>
+</head>
+<body>
+<!-- SECTION: header -->
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#/">2026 年精选游戏开源资源集合</a>
+    <span class="tag"></span>
+  </div>
+</header>
+<!-- SECTION: main -->
+<main id="app" class="wrap" aria-live="polite"></main>
+<!-- SECTION: compare-tray -->
+<div id="tray" class="tray" hidden>
+  <div class="wrap tray-in">
+    <div id="tray-names" class="tray-names"></div>
+    <div class="tray-actions">
+      <button id="tray-go" class="btn btn-primary" type="button">开始对比</button>
+      <button id="tray-clear" class="btn" type="button">清空</button>
+    </div>
+  </div>
+</div>
+<!-- SECTION: toast -->
+<div id="toast" class="toast" role="status" hidden></div>
+<!-- SECTION: footer -->
+<footer class="foot">
+  <div class="wrap">
+    <p id="foot-info"></p>
+    <p>许可按所列项目或组件标注。使用示例素材时，请查看项目内对应文件的授权说明。</p>
+  </div>
+</footer>
+<script>
+window.CATALOG = {"meta":{"name":"2026 年精选游戏开源资源集合","description":"按玩法查找开源资源，并对照引擎内置功能与商业方案。","generated_at":"2026-12-02","verified_at":"2026-12-02","entry_count":93,"category_distribution":{"角色控制与寻路":9,"碰撞与物理":6,"地图与关卡":6,"对话与叙事":6,"NPC 行为":6,"动画与特效":16,"UI 与输入":6,"音频":5,"存档与数据":5,"多人联机":8,"程序化生成":4,"调试与性能分析":4,"飞行与群集":7,"镜头与画面":1,"背包与物品":2,"素材制作":2},"discovery_entrypoints":["https://github.com/godotengine/awesome-godot","https://github.com/ellisonleao/magictools","https://docs.godotengine.org/en/stable/","https://docs.unity3d.com/Manual/","https://dev.epicgames.com/documentation/en-us/unreal-engine"],"schema":{"id":"稳定标识","name":"名称","category":"主分类（按开发者想做什么）","type":"类型：开源库/开源编辑器/引擎内置功能/商业插件/商业中间件/开源服务等","purpose":"中文一句话用途","aliases":"用户可能搜索的俗称","engines":"适用引擎或语言","scenarios":"适合的场景（含选型依据）","limitation":"一个影响选型的限制或接入成本","official_url":"官方入口","license":"许可证（仅填已核验或官方标注；未知留空）","compatibility":"兼容版本（仅填可确认者）","example_url":"示例或快速入门链接（均已核验；无法核验则留空并在 notes 说明）","sources":"发现入口 + 核验来源 URL","discovered_via":"发现用的清单","verified_at":"核验日期","verification":"核验方法/URL/HTTP 状态/许可证检出/备注","license_url":"许可证原文或项目授权声明","open_source":"所标实现有开源许可依据","demo_url":"可运行的在线示例"},"verification_policy":"事实以一手资料（官方仓库 API/LICENSE 文件、官方文档、官方产品页/Asset Store 发行页）为准；本执行网络不可达的官网改用官方 GitHub 镜像/组织或官方 Asset Store 页核验并在 notes 注明；无法核验的信息留空。","updated_at":"2026-12-03"},"entries":[{"id":"godot-characterbody","name":"Godot CharacterBody2D / CharacterBody3D","category":"角色控制与寻路","type":"引擎内置功能","purpose":"Godot 内置的角色运动节点，用 move_and_slide() 几行代码实现行走、跳跃、斜坡与碰撞滑动。","aliases":["Godot 角色控制器","move_and_slide","Godot 平台跳跃","KinematicBody（旧称）"],"engines":["Godot 4.x（GDScript / C#）"],"scenarios":"2D 平台跳跃、俯视角 RPG、3D 第三人称等绝大多数 indie 角色控制；官方文档带完整示例，AI 生成代码时上下文最充足。","limitation":"只给运动学骨架，手感（土狼时间、跳跃缓冲、加速曲线）需自己写；复杂 3D 交互（攀爬、载具）要自行扩展。","official_url":"https://docs.godotengine.org/en/stable/classes/class_characterbody3d.html","compatibility":"Godot 4.x（3.x 中名为 KinematicBody）","license":"MIT（随 Godot 引擎）","example_url":"https://docs.godotengine.org/en/stable/tutorials/physics/using_character_body_2d.html","verification":{"date":"2026-12-02","method":"官方网页 HTTP 核验","checked_url":"https://docs.godotengine.org/en/stable/classes/class_characterbody3d.html","http_status":200,"title":"CharacterBody3D &mdash; Godot Engine (stable) documentation in English","example_check":{"url":"https://docs.godotengine.org/en/stable/tutorials/physics/using_character_body_2d.html","status":200}},"sources":["https://github.com/godotengine/awesome-godot","https://docs.godotengine.org/en/stable/classes/class_characterbody3d.html","https://github.com/godotengine/godot/blob/master/LICENSE.txt"],"discovered_via":["https://github.com/godotengine/awesome-godot"],"verified_at":"2026-12-02","license_url":"https://github.com/godotengine/godot/blob/master/LICENSE.txt","open_source":true},{"id":"godot-navigation","name":"Godot NavigationServer / NavigationAgent","category":"角色控制与寻路","type":"引擎内置功能","purpose":"Godot 内置的导航网格烘焙与 A* 寻路系统，支持 2D/3D 避障（RVO）。","aliases":["Godot 寻路","Godot NavMesh","NavigationAgent3D","Godot 自动寻路"],"engines":["Godot 4.x"],"scenarios":"俯视角/3D 游戏中 NPC 与点击移动寻路；不想引第三方库时的默认选择，编辑器内可直接烘焙导航网格。","limitation":"导航网格需手动布置 NavigationRegion 并烘焙；动态障碍物与多层地图（楼梯、跳跃链接）配置较繁琐。","official_url":"https://docs.godotengine.org/en/stable/tutorials/navigation/navigation_introduction_3d.html","compatibility":"Godot 4.x","license":"MIT（随 Godot 引擎）","example_url":"https://docs.godotengine.org/en/stable/tutorials/navigation/navigation_introduction_2d.html","verification":{"date":"2026-12-02","method":"官方网页 HTTP 核验","checked_url":"https://docs.godotengine.org/en/stable/tutorials/navigation/navigation_introduction_3d.html","http_status":200,"title":"3D navigation overview &mdash; Godot Engine (stable) documentation in English","example_check":{"url":"https://docs.godotengine.org/en/stable/tutorials/navigation/navigation_introduction_2d.html","status":200}},"sources":["https://github.com/godotengine/awesome-godot","https://docs.godotengine.org/en/stable/tutorials/navigation/navigation_introduction_3d.html","https://github.com/godotengine/godot/blob/master/LICENSE.txt"],"discovered_via":["https://github.com/godotengine/awesome-godot"],"verified_at":"2026-12-02","license_url":"https://github.com/godotengine/godot/blob/master/LICENSE.txt","open_source":true},{"id":"unity-ai-navigation","name":"Unity AI Navigation（NavMesh）","category":"角色控制与寻路","type":"引擎内置功能（官方包）","purpose":"Unity 官方导航包：烘焙 NavMesh、NavMeshAgent 自动寻路与避障，支持运行时动态构建。","aliases":["Unity NavMesh","NavMeshAgent","Unity 寻路","Unity AI 导航"],"engines":["Unity 2022.3+ / Unity 6"],"scenarios":"3D/2.5D 项目中敌人追击、点击移动、RTS 单位寻路；与引擎动画、物理集成最顺。","limitation":"传统工作流以静态烘焙为主，运行时重建大地图有性能成本；2D 正交俯视角需借助 NavMeshPlus 等社区方案或自行投影。","official_url":"https://docs.unity3d.com/Manual/com.unity.ai.navigation.html","compatibility":"Unity 2022.3 及以上（com.unity.ai.navigation 包）","license":"Unity 官方包许可（随引擎）","example_url":"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/index.html","verification":{"date":"2026-12-02","method":"官方网页 HTTP 核验","checked_url":"https://docs.unity3d.com/Manual/com.unity.ai.navigation.html","http_status":200,"title":"AI Navigation • Released packages • 6000.6 • Unity Editor","example_check":{"url":"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/index.html","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://docs.unity3d.com/Manual/com.unity.ai.navigation.html"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"","open_source":false},{"id":"unreal-character-movement","name":"Unreal Character Movement Component","category":"角色控制与寻路","type":"引擎内置功能","purpose":"Unreal 内置的角色运动组件，提供行走/跳跃/游泳/飞行等模式与网络预测回滚。","aliases":["UE 角色移动","CharacterMovementComponent","UE CMC","虚幻角色控制器","角色飞行","飞翔","飞行模式"],"engines":["Unreal Engine 5.x（C++ / 蓝图）"],"scenarios":"需要联机同步的 3D 角色控制首选：移动预测、纠正与回放由引擎处理，自写联网移动成本极高。","limitation":"参数极多、学习曲线陡；深度定制（如自定义移动模式）需读 C++ 源码，蓝图只能调参。","official_url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/character-movement-component-in-unreal-engine","compatibility":"UE4 / UE5","license":"随 Unreal 引擎许可（EULA）","example_url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/characters-in-unreal-engine","verification":{"date":"2026-12-02","method":"官方网页 HTTP 核验","checked_url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/character-movement-component-in-unreal-engine","http_status":200,"title":"","example_check":{"url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/characters-in-unreal-engine","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://dev.epicgames.com/documentation/en-us/unreal-engine/character-movement-component-in-unreal-engine"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"","open_source":false},{"id":"astar-pathfinding-project","name":"A* Pathfinding Project","category":"角色控制与寻路","type":"商业插件（含免费版）","purpose":"Unity 老牌寻路插件：网格/导航mesh/路径点多种图，支持局部避障、动态更新与多线程。","aliases":["A* Pathfinding","Aron Granberg 寻路","Unity A星插件","Pathfinding Project"],"engines":["Unity"],"scenarios":"Unity 内置 NavMesh 不够用时（2D 网格、六边形、大规模单位、运行时频繁改图）；文档与示例工程齐全。","limitation":"完整功能（RVO 避障、部分图类型）在付费 Pro 版；免费版够用于普通网格寻路，选型前先核对功能对照表。","official_url":"https://arongranberg.com/astar/","compatibility":"Unity（以官网说明为准）","license":"免费版 + 付费 Pro（商业许可）","example_url":"https://arongranberg.com/astar/docs/getstarted.html","verification":{"date":"2026-12-02","method":"官方网页 HTTP 核验","checked_url":"https://arongranberg.com/astar/","http_status":200,"title":"A* Pathfinding Project","notes":"示例链接首轮瞬时失败，二次核验 HTTP 200。","example_check":{"url":"https://arongranberg.com/astar/docs/getstarted.html","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://arongranberg.com/astar/"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"","open_source":false},{"id":"unity-kcc","name":"Kinematic Character Controller (KCC)","category":"角色控制与寻路","type":"商店插件","purpose":"Unity 运动学角色控制器，用碰撞扫描代替刚体物理，实现精确可控的走跳与斜坡/台阶处理。","aliases":["KCC","Unity 运动学角色控制器","Phil St-Amant KCC"],"engines":["Unity"],"scenarios":"想要「物理手感完全自己定」的 3D 平台/射击角色：不受 PhysX 抖动影响，官方示例场景覆盖常见需求。","limitation":"与刚体动态物体的交互需要额外写推动逻辑；项目更新节奏慢，接入前确认与所用 Unity 版本兼容。","official_url":"https://assetstore.unity.com/packages/tools/physics/kinematic-character-controller-99131","compatibility":"Unity（Asset Store 页面标注为准）","license":"具体授权待核实（商店标价免费）","example_url":"","verification":{"date":"2026-12-02","method":"官方网页 HTTP 核验","checked_url":"https://assetstore.unity.com/packages/tools/physics/kinematic-character-controller-99131","http_status":200,"title":"Kinematic Character Controller | Physics | Unity Asset Store","notes":"Asset Store 页面 JSON-LD offers.price=0.00，发行者 Philippe St-Amand。","example_check":{"url":"","status":"未提供（见 notes）"}},"sources":["https://github.com/ellisonleao/magictools","https://assetstore.unity.com/packages/tools/physics/kinematic-character-controller-99131"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"","open_source":false},{"id":"recast-detour","name":"Recast & Detour","category":"角色控制与寻路","type":"开源库（C++）","purpose":"工业级导航网格生成（Recast）与运行时寻路（Detour）库，是多数引擎 NavMesh 的底层参考实现。","aliases":["Recast","Detour","导航网格生成库","navmesh 库"],"engines":["C++（跨引擎，可绑定到自研引擎）"],"scenarios":"自研引擎或需要完全掌控导航数据管线（分块、离线烘焙、自定义 agent 半径）的团队。","limitation":"纯 C++ 库无编辑器界面，需自建工具链与调试可视化；对 indie 小项目通常直接用引擎内置 NavMesh 更划算。","official_url":"https://github.com/recastnavigation/recastnavigation","compatibility":"C++17（以仓库 README 为准）","license":"Zlib","example_url":"https://recastnav.com/","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/recastnavigation/recastnavigation","http_status":200,"license_from_source":"Zlib","archived":false,"pushed_at":"2026-02-27T07:17:13Z","description":"Industry-standard navigation-mesh toolset for games","html_url":"https://github.com/recastnavigation/recastnavigation","official_page_status":200,"example_check":{"url":"https://recastnav.com/","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://api.github.com/repos/recastnavigation/recastnavigation","https://github.com/recastnavigation/recastnavigation/blob/main/License.txt"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://github.com/recastnavigation/recastnavigation/blob/main/License.txt","open_source":true},{"id":"pathfinding-js","name":"PathFinding.js","category":"角色控制与寻路","type":"开源库（JavaScript）","purpose":"网页游戏常用的 2D 网格寻路库，内置 A*、Dijkstra、JPS 等多种算法与可视化演示。","aliases":["pathfinding.js","JS 寻路","网页 A星","A* javascript"],"engines":["JavaScript / TypeScript（浏览器、Node.js）"],"scenarios":"Phaser/PixiJS/自绘 Canvas 游戏的格子寻路；API 简单，AI 生成集成代码几乎零上下文成本。","limitation":"只处理静态网格，无避障与动态重算；大地图需自己分块或换 JPS 变体，项目维护已趋缓。","official_url":"https://github.com/qiao/PathFinding.js","compatibility":"浏览器 / Node.js","license":"MIT","example_url":"https://qiao.github.io/PathFinding.js/visual/","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/qiao/PathFinding.js","http_status":200,"license_from_source":null,"archived":false,"pushed_at":"2024-06-20T20:59:22Z","description":"A comprehensive path-finding library for grid based games","html_url":"https://github.com/qiao/PathFinding.js","official_page_status":200,"notes":"仓库 README 的 License 章节标注 MIT License（GitHub 页面核验）。","example_check":{"url":"https://qiao.github.io/PathFinding.js/visual/","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://api.github.com/repos/qiao/PathFinding.js","https://github.com/qiao/PathFinding.js#license"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://github.com/qiao/PathFinding.js#license","open_source":true},{"id":"godot-physics-jolt","name":"Godot 物理引擎（4.4 起内置 Jolt）","category":"碰撞与物理","type":"引擎内置功能","purpose":"Godot 的碰撞/刚体系统；4.4 起内置 Jolt 作为 3D 物理后端，性能与稳定性大幅提升。","aliases":["Godot 物理","Godot Jolt","RigidBody3D","Godot 碰撞"],"engines":["Godot 4.4+"],"scenarios":"Godot 3D 项目默认物理方案：刚体、射线、关节开箱即用；旧版本（4.2/4.3）可用 godot-jolt 扩展获得同款后端。","limitation":"2D 物理仍用 Godot 自带实现；从旧版升级时个别物理行为（关节、求解器参数）有差异，需回归测试。","official_url":"https://docs.godotengine.org/en/stable/tutorials/physics/physics_introduction.html","compatibility":"Godot 4.4+（Jolt 内置）；4.2/4.3 可用 godot-jolt 扩展","license":"MIT（随 Godot 引擎）","example_url":"https://docs.godotengine.org/en/stable/tutorials/physics/physics_introduction.html","verification":{"date":"2026-12-02","method":"官方网页 HTTP 核验","checked_url":"https://docs.godotengine.org/en/stable/tutorials/physics/physics_introduction.html","http_status":200,"title":"Physics introduction &mdash; Godot Engine (stable) documentation in English","example_check":{"url":"https://docs.godotengine.org/en/stable/tutorials/physics/physics_introduction.html","status":"与官方入口相同，已核验"}},"sources":["https://github.com/godotengine/awesome-godot","https://docs.godotengine.org/en/stable/tutorials/physics/physics_introduction.html","https://github.com/godotengine/godot/blob/master/LICENSE.txt"],"discovered_via":["https://github.com/godotengine/awesome-godot"],"verified_at":"2026-12-02","license_url":"https://github.com/godotengine/godot/blob/master/LICENSE.txt","open_source":true},{"id":"jolt-physics","name":"Jolt Physics","category":"碰撞与物理","type":"开源库（C++）","purpose":"高性能多线程 3D 刚体物理引擎，《地平线：西之绝境》使用并开源，Godot 4.4 的内置后端。","aliases":["Jolt","JoltPhysics","C++ 物理引擎"],"engines":["C++（跨引擎；Godot 已内置）"],"scenarios":"自研引擎需要 3A 级 3D 物理（大量刚体、载具、角色控制器）时的首选开源方案。","limitation":"C++ 集成与构建门槛高，无 2D 支持；indie 项目一般通过 Godot/绑定层间接使用而非直接接。","official_url":"https://github.com/jrouwe/JoltPhysics","compatibility":"C++17，跨平台","license":"MIT","example_url":"https://github.com/jrouwe/JoltPhysics/tree/master/HelloWorld","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/jrouwe/JoltPhysics","http_status":200,"license_from_source":"MIT","archived":false,"pushed_at":"2026-11-30T21:14:06Z","description":"A multi core friendly rigid body physics and collision detection library. Written in C++. Suitable for games and VR applications. Used by Horizon Forbidden West and Death Stranding 2.","html_url":"https://github.com/jrouwe/JoltPhysics","official_page_status":200,"notes":"示例链接首轮瞬时失败，二次核验 HTTP 200。","example_check":{"url":"https://github.com/jrouwe/JoltPhysics/tree/master/HelloWorld","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://api.github.com/repos/jrouwe/JoltPhysics","https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE","open_source":true},{"id":"box2d","name":"Box2D","category":"碰撞与物理","type":"开源库（C/C++）","purpose":"最经典的 2D 刚体物理库， Angry Birds 等大量游戏与引擎（含 Godot 2D 的参考）背后的事实标准。","aliases":["Box2D","2D 物理引擎","box2d c++"],"engines":["C/C++（跨引擎；有大量语言绑定与 JS 移植）"],"scenarios":"自研引擎/框架需要可信 2D 物理（关节、碰撞过滤、连续碰撞）时的基准选择。","limitation":"纯库无编辑器；v3 重写为 C 接口且 API 与 v2 差异大，教程与绑定多基于 v2，选型时先定版本。","official_url":"https://github.com/erincatto/box2d","compatibility":"v3.x（C17）；v2.4 为经典 C++ API","license":"MIT","example_url":"https://box2d.org/documentation/","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/erincatto/box2d","http_status":200,"license_from_source":"MIT","archived":false,"pushed_at":"2026-12-02T07:40:13Z","description":"Box2D is a 2D physics engine for games","html_url":"https://github.com/erincatto/box2d","official_page_status":200,"example_check":{"url":"https://box2d.org/documentation/","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://api.github.com/repos/erincatto/box2d","https://github.com/erincatto/box2d/blob/main/LICENSE"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://github.com/erincatto/box2d/blob/main/LICENSE","open_source":true},{"id":"rapier","name":"Rapier","category":"碰撞与物理","type":"开源库（Rust，多语言绑定）","purpose":"Rust 编写的 2D/3D 物理引擎，确定性模拟，官方提供 JS/TS 绑定（rapier.js）与 Bevy 集成。","aliases":["Rapier","rapier.js","dimforge","Bevy 物理"],"engines":["Rust（Bevy）、JavaScript/TypeScript（WASM）"],"scenarios":"网页 3D 物理（three.js 搭配）或 Bevy 项目；需要跨平台确定性回放/帧同步物理时值得优先考虑。","limitation":"JS 版经 WASM 运行，包体与调试成本高于纯 JS 库；生态教程少于 matter.js/Box2D 系。","official_url":"https://rapier.rs/","compatibility":"Rust / WASM（以官网为准）","license":"Apache-2.0","example_url":"https://rapier.rs/docs/user_guides/javascript/getting_started_js","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/dimforge/rapier","http_status":200,"license_from_source":"Apache-2.0","archived":false,"pushed_at":"2026-11-01T21:48:29Z","description":"2D and 3D physics engines focused on performance.","html_url":"https://github.com/dimforge/rapier","official_page_status":200,"example_check":{"url":"https://rapier.rs/docs/user_guides/javascript/getting_started_js","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://api.github.com/repos/dimforge/rapier","https://github.com/dimforge/rapier/blob/master/LICENSE"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://github.com/dimforge/rapier/blob/master/LICENSE","open_source":true},{"id":"matter-js","name":"Matter.js","category":"碰撞与物理","type":"开源库（JavaScript）","purpose":"纯 JS 的 2D 刚体物理引擎，API 友好、示例丰富，适合网页小游戏快速上手。","aliases":["matter.js","Matter","JS 2D 物理","网页物理引擎"],"engines":["JavaScript（浏览器 / Node.js）"],"scenarios":"Phaser（内置 Matter 物理选项）、PixiJS 或纯 Canvas 的休闲物理玩法（堆叠、弹射、布娃娃）。","limitation":"求解精度与性能不及 Box2D 系，复杂关节/高速物体易抖动；不适合追求拟真的物理模拟。","official_url":"https://github.com/liabru/matter-js","compatibility":"浏览器 / Node.js","license":"MIT","example_url":"https://brm.io/matter-js/demo/","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/liabru/matter-js","http_status":200,"license_from_source":"MIT","archived":false,"pushed_at":"2026-09-30T17:14:46Z","description":"a 2D rigid body physics engine for the web ▲● ■","html_url":"https://github.com/liabru/matter-js","official_page_status":200,"example_check":{"url":"https://brm.io/matter-js/demo/","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://api.github.com/repos/liabru/matter-js","https://github.com/liabru/matter-js/blob/master/LICENSE"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://github.com/liabru/matter-js/blob/master/LICENSE","open_source":true},{"id":"planck-js","name":"Planck.js","category":"碰撞与物理","type":"开源库（JavaScript）","purpose":"Box2D 的 JavaScript 重写/移植，给网页游戏带来与原生 Box2D 一致的拟真 2D 物理。","aliases":["planck.js","planck","Box2D JS","网页 Box2D"],"engines":["JavaScript / TypeScript"],"scenarios":"网页项目需要「真 Box2D 手感」（精确关节、稳定堆叠）又不想上 WASM 时的选择。","limitation":"API 贴近 Box2D 原生概念（fixture/body 定义较繁琐），学习成本高于 matter.js；社区活跃度一般。","official_url":"https://github.com/shakiba/planck.js","compatibility":"浏览器 / Node.js","license":"MIT","example_url":"https://github.com/shakiba/planck.js/tree/master/example","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/shakiba/planck.js","http_status":200,"license_from_source":"MIT","archived":false,"pushed_at":"2026-11-14T10:34:08Z","description":"2D JavaScript Physics Engine","html_url":"https://github.com/piqnt/planck.js","official_page_status":200,"notes":"piqnt.com/planck.js 在本执行网络 SSL 握手失败；示例改用官方仓库 example 目录（核验 200）。","example_check":{"url":"https://github.com/shakiba/planck.js/tree/master/example","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://api.github.com/repos/shakiba/planck.js","https://github.com/piqnt/planck.js/blob/master/LICENSE.txt"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://github.com/piqnt/planck.js/blob/master/LICENSE.txt","open_source":true},{"id":"tiled","name":"Tiled","category":"地图与关卡","type":"开源编辑器","purpose":"通用 2D 瓦片地图编辑器，支持正交/等距/六边形网格、对象层与自定义属性，导出 TMX/JSON。","aliases":["Tiled","TMX 编辑器","瓦片地图编辑器","tiled map editor"],"engines":["引擎无关（Godot/Unity/网页均有导入方案；1.10+ 可直接导出 Godot .tscn）"],"scenarios":"像素风/瓦片类关卡的行业标准工具；关卡数据与引擎解耦，适合策划独立维护地图。","limitation":"本身只是编辑器，进引擎需导入器（YATI、SuperTiled2Unity、Tiled 自带 Godot 导出等）；复杂对象逻辑仍要在引擎侧写。","official_url":"https://www.mapeditor.org/","compatibility":"桌面全平台；导出格式 TMX/JSON/Lua 等","license":"GPL（编辑器与插件）+ BSD-2-Clause（libtiled 库）","example_url":"https://doc.mapeditor.org/en/stable/manual/introduction/","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/mapeditor/tiled","http_status":200,"license_from_source":null,"archived":false,"pushed_at":"2026-11-23T03:23:28Z","description":"Flexible level editor","html_url":"https://github.com/mapeditor/tiled","official_page_status":200,"notes":"仓库 COPYING 文件核验：src/tiled 与 src/plugins 为 GPL，src/libtiled 为 BSD 2-clause。","example_check":{"url":"https://doc.mapeditor.org/en/stable/manual/introduction/","status":200}},"sources":["https://github.com/godotengine/awesome-godot","https://github.com/ellisonleao/magictools","https://api.github.com/repos/mapeditor/tiled","https://github.com/mapeditor/tiled/blob/master/COPYING"],"discovered_via":["https://github.com/godotengine/awesome-godot","https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://github.com/mapeditor/tiled/blob/master/COPYING","open_source":true},{"id":"ldtk","name":"LDtk","category":"地图与关卡","type":"开源编辑器","purpose":"《死亡细胞》团队开源的现代 2D 关卡编辑器：实体字段、自动图层、整数网格，JSON 格式干净易解析。","aliases":["LDtk","Level Designer Toolkit","Deepnight 关卡编辑器"],"engines":["引擎无关（官方 Unity 导入器；Godot/网页有社区导入器）"],"scenarios":"觉得 Tiled 老旧、想要「关卡即结构化数据」的团队：实体（敌人/道具）带类型化字段，AI 读 JSON 生成逻辑很顺。","limitation":"瓦片自动图块（autotile）能力弱于 Tiled；生态导入器数量少于 Tiled，冷门引擎可能要自写解析。","official_url":"https://ldtk.io/","compatibility":"桌面全平台；JSON 项目格式","license":"MIT","example_url":"https://ldtk.io/docs/","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/deepnight/ldtk","http_status":200,"license_from_source":"MIT","archived":false,"pushed_at":"2026-11-24T17:02:03Z","description":"Modern, lightweight and efficient 2D level editor","html_url":"https://github.com/deepnight/ldtk","official_page_status":200,"example_check":{"url":"https://ldtk.io/docs/","status":200}},"sources":["https://github.com/godotengine/awesome-godot","https://github.com/ellisonleao/magictools","https://api.github.com/repos/deepnight/ldtk","https://github.com/deepnight/ldtk/blob/master/LICENSE"],"discovered_via":["https://github.com/godotengine/awesome-godot","https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://github.com/deepnight/ldtk/blob/master/LICENSE","open_source":true},{"id":"unity-tilemap","name":"Unity Tilemap（2D Tilemap Extras）","category":"地图与关卡","type":"引擎内置功能（官方包）","purpose":"Unity 内置瓦片地图系统：画笔绘制、规则瓦片（Rule Tile）、碰撞与自定义 Brush。","aliases":["Unity Tilemap","Unity 瓦片地图","Rule Tile","2D Tilemap Extras"],"engines":["Unity 2022+ / Unity 6"],"scenarios":"Unity 2D 项目不想引入外部编辑器时的默认方案；Rule Tile 自动连接地形，官方示例与文档齐全。","limitation":"关卡数据锁在 Unity 场景/预制体里，策划无法脱离引擎编辑；大地图分块与流式加载需自行设计。","official_url":"https://docs.unity3d.com/Manual/Tilemap.html","compatibility":"Unity 2022.3+（含 2D Tilemap Extras 包）","license":"Unity 官方包许可（随引擎）","example_url":"https://docs.unity.com/en-us/engine/6000.6/manual/unity2d/tilemaps/create-tilemap","verification":{"date":"2026-12-02","method":"官方网页 HTTP 核验","checked_url":"https://docs.unity3d.com/Manual/Tilemap.html","http_status":null,"title":"","example_check":{"url":"https://docs.unity.com/en-us/engine/6000.6/manual/unity2d/tilemaps/create-tilemap","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://docs.unity3d.com/Manual/Tilemap.html"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"","open_source":false},{"id":"godot-tilemaplayer","name":"Godot TileMapLayer / TileSet","category":"地图与关卡","type":"引擎内置功能","purpose":"Godot 内置瓦片地图：编辑器内绘制、地形自动连接（terrains）、物理/导航/自定义数据层。","aliases":["Godot TileMap","TileMapLayer","Godot 瓦片地图","Godot 地形笔刷"],"engines":["Godot 4.3+"],"scenarios":"Godot 2D 关卡默认方案：碰撞、导航、光照遮挡都能直接画在瓦片上，无需外部工具。","limitation":"4.3 起 TileMap 节点拆分为多个 TileMapLayer，旧教程 API 不兼容；关卡数据在 .tscn 内，外部协作不如 Tiled/LDtk 灵活。","official_url":"https://docs.godotengine.org/en/stable/tutorials/2d/using_tilesets.html","compatibility":"Godot 4.3+（TileMapLayer）；4.0-4.2 为 TileMap","license":"MIT（随 Godot 引擎）","example_url":"https://docs.godotengine.org/en/stable/tutorials/2d/using_tilemaps.html","verification":{"date":"2026-12-02","method":"官方网页 HTTP 核验","checked_url":"https://docs.godotengine.org/en/stable/tutorials/2d/using_tilesets.html","http_status":200,"title":"Using TileSets &mdash; Godot Engine (stable) documentation in English","example_check":{"url":"https://docs.godotengine.org/en/stable/tutorials/2d/using_tilemaps.html","status":200}},"sources":["https://github.com/godotengine/awesome-godot","https://docs.godotengine.org/en/stable/tutorials/2d/using_tilesets.html","https://github.com/godotengine/godot/blob/master/LICENSE.txt"],"discovered_via":["https://github.com/godotengine/awesome-godot"],"verified_at":"2026-12-02","license_url":"https://github.com/godotengine/godot/blob/master/LICENSE.txt","open_source":true},{"id":"supertiled2unity","name":"SuperTiled2Unity","category":"地图与关卡","type":"开源导入器（Unity 插件）","purpose":"把 Tiled 的 TMX/TSX 文件自动导入 Unity，生成 Tilemap、碰撞体与自定义属性组件。","aliases":["SuperTiled2Unity","ST2U","Tiled 转 Unity"],"engines":["Unity + Tiled"],"scenarios":"已用 Tiled 做关卡的 Unity 团队：保留 Tiled 工作流，导入自动化，支持对象层转预制体。","limitation":"导入规则（碰撞类型、自定义属性映射）需在 Tiled 侧按约定配置，首次上手有学习成本。","official_url":"https://github.com/Seanba/SuperTiled2Unity","compatibility":"Unity（以仓库说明为准）","license":"MIT","example_url":"https://supertiled2unity.readthedocs.io/","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/Seanba/SuperTiled2Unity","http_status":200,"license_from_source":"MIT","archived":false,"pushed_at":"2026-05-25T00:53:43Z","description":"Imports Tiled files to Unity. Better than regular Tiled2Unity.","html_url":"https://github.com/Seanba/SuperTiled2Unity","official_page_status":null,"notes":"GitHub 网页直连瞬时失败，已以官方 API 元数据核验仓库存在性与许可证。","example_check":{"url":"https://supertiled2unity.readthedocs.io/","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://api.github.com/repos/Seanba/SuperTiled2Unity","https://github.com/Seanba/SuperTiled2Unity/blob/master/LICENSE"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://github.com/Seanba/SuperTiled2Unity/blob/master/LICENSE","open_source":true},{"id":"yati","name":"YATI（Yet Another Tiled Importer）","category":"地图与关卡","type":"开源导入器（Godot 插件）","purpose":"把 Tiled 地图（.tmx/.tmj）导入 Godot 4，图层、对象、碰撞、动画、自定义属性尽量无损转换。","aliases":["YATI","Godot Tiled 导入","Yet Another Tiled Importer"],"engines":["Godot 4.x + Tiled"],"scenarios":"想在 Godot 里沿用 Tiled 关卡管线的团队；提供 GDScript 与 C# 两版，另有运行时导入包。","limitation":"Tiled 新特性跟进有延迟；复杂自定义属性到 Godot 节点的映射需按文档约定配置。","official_url":"https://github.com/Kiamo2/YATI","compatibility":"Godot 4.x（资产库标注 4.3）","license":"MIT","example_url":"https://github.com/Kiamo2/YATI/blob/main/Reference.md","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/Kiamo2/YATI","http_status":200,"license_from_source":"MIT","archived":false,"pushed_at":"2026-10-05T20:21:38Z","description":"Addon to import Tiled maps into Godot 4","html_url":"https://github.com/Kiamo2/YATI","official_page_status":200,"notes":"示例链接首轮瞬时失败，二次核验 HTTP 200。","example_check":{"url":"https://github.com/Kiamo2/YATI/blob/main/Reference.md","status":200}},"sources":["https://github.com/godotengine/awesome-godot","https://api.github.com/repos/Kiamo2/YATI","https://github.com/Kiamo2/YATI/blob/main/LICENSE"],"discovered_via":["https://github.com/godotengine/awesome-godot"],"verified_at":"2026-12-02","license_url":"https://github.com/Kiamo2/YATI/blob/main/LICENSE","open_source":true},{"id":"yarn-spinner","name":"Yarn Spinner","category":"对话与叙事","type":"开源叙事工具 + 引擎集成","purpose":"编剧友好的分支对话工具链：台词写在 .yarn 文件里，官方提供 Unity/Godot/Unreal 集成，程序只负责呈现句子与选项。","aliases":["Yarn","Yarn Spinner","yarn 对话","Night in the Woods 对话系统"],"engines":["Unity（官方）","Godot 4（官方，C# / GDScript）","Unreal（官方）"],"scenarios":"编剧/文案独立维护台词、程序与内容彻底分离的项目；《林中之夜》验证过的管线，支持本地化与变量条件。","limitation":"需学习 yarn 脚本语法；对话轮盘等高级呈现组件是付费 add-on（免费版足够常规对话框/气泡）。","official_url":"https://yarnspinner.dev/","compatibility":"Unity 2022.3+（官网标注）；Godot / Unreal 集成见官方文档","license":"MIT（核心编译器与运行时）；部分高级呈现组件为付费附加包","example_url":"https://docs.yarnspinner.dev/","verification":{"date":"2026-12-02","method":"官网 web_fetch 核验 + GitHub API（YarnSpinnerTool/YarnSpinner）","checked_url":"https://www.yarnspinner.dev/","http_status":200,"license_from_source":"MIT","repo_pushed_at":"2026-11-29T12:27:12Z","archived":false,"notes":"官网确认 Unity/Godot/Unreal 官方集成、免费+付费版本、Unity 2022.3.x+；核心仓库 MIT。原 org 名 yarnspinnerdev 已 404，正确为 YarnSpinnerTool。","example_check":{"url":"https://docs.yarnspinner.dev/","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://www.yarnspinner.dev/","https://github.com/YarnSpinnerTool/YarnSpinner/blob/main/LICENSE.md"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://github.com/YarnSpinnerTool/YarnSpinner/blob/main/LICENSE.md","open_source":true},{"id":"ink","name":"ink（Inkle）","category":"对话与叙事","type":"开源叙事脚本语言","purpose":"Inkle 开源的叙事脚本语言：以「编织流」方式写大量分支与汇聚，文本即代码，适合文字量大的叙事游戏。","aliases":["ink","inkle","ink 脚本","80 Days 叙事"],"engines":["引擎无关（官方 Unity 插件；Godot 有 inkgd 等社区运行时）"],"scenarios":"文字冒险、互动小说、CRPG 海量对话：纯文本可用任意编辑器维护，分支/条件/函数表达力强。","limitation":"无官方可视化编辑器（Inky 只是带预览的文本编辑器），策划需接受写脚本；演出层要自己在引擎里搭。","official_url":"https://www.inklestudios.com/ink/","compatibility":"引擎无关；Unity 官方集成","license":"MIT","example_url":"https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/inkle/ink","http_status":200,"license_from_source":"MIT","archived":false,"pushed_at":"2026-11-16T16:21:09Z","description":"inkle's open source scripting language for writing interactive narrative.","html_url":"https://github.com/inkle/ink","official_page_status":200,"example_check":{"url":"https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://api.github.com/repos/inkle/ink","https://github.com/inkle/ink/blob/master/LICENSE.txt"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://github.com/inkle/ink/blob/master/LICENSE.txt","open_source":true},{"id":"dialogic","name":"Dialogic","category":"对话与叙事","type":"开源插件（Godot）","purpose":"Godot 的可视化对话编辑器：时间线里拖拽台词、选项、条件、立绘与事件，几乎零代码做视觉小说式对话。","aliases":["Dialogic","Godot 对话插件","Godot 视觉小说"],"engines":["Godot 4.x"],"scenarios":"不想写脚本、要在编辑器里所见即所得排对话与演出的 Godot 项目；内置角色立绘、打字机、存档等常见 VN 功能。","limitation":"大版本（1.x→2.x）API 与数据格式不兼容，升级有迁移成本；深度定制演出需读其 GDScript 源码。","official_url":"https://dialogic.coppolaemilio.com/","compatibility":"Godot 4.x（Dialogic 2）","license":"MIT","example_url":"https://github.com/dialogic-godot/dialogic","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/dialogic-godot/dialogic","http_status":200,"license_from_source":"MIT","archived":false,"pushed_at":"2026-11-19T13:48:33Z","description":"💬 Create Dialogs, Visual Novels, RPGs, and manage Characters with Godot to create your Game!","html_url":"https://github.com/dialogic-godot/dialogic","official_page_status":200,"example_check":{"url":"https://github.com/dialogic-godot/dialogic","status":200}},"sources":["https://github.com/godotengine/awesome-godot","https://api.github.com/repos/dialogic-godot/dialogic","https://github.com/dialogic-godot/dialogic/blob/main/LICENSE"],"discovered_via":["https://github.com/godotengine/awesome-godot"],"verified_at":"2026-12-02","license_url":"https://github.com/dialogic-godot/dialogic/blob/main/LICENSE","open_source":true},{"id":"godot-dialogue-manager","name":"Dialogue Manager（Nathan Hoad）","category":"对话与叙事","type":"开源插件（Godot）","purpose":"Godot 轻量对话插件：在文本文件里写带条件/选项的台词，用一行 balloon 示例即可在现有 UI 上弹出对话。","aliases":["Dialogue Manager","Godot 对话管理器","Nathan Hoad dialogue","dialogue balloon"],"engines":["Godot 4.x"],"scenarios":"已有自定义 UI、只想快速接上「几句话+几个选项」的项目；比 Dialogic 轻，文本格式对 AI 生成极友好。","limitation":"不带完整演出系统（立绘、镜头需自接）；高级功能（如状态管理）部分在作者的付费扩展里。","official_url":"https://github.com/nathanhoad/godot_dialogue_manager","compatibility":"Godot 4.x","license":"MIT","example_url":"https://github.com/nathanhoad/godot_dialogue_manager/blob/main/docs/Nodes.md","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/nathanhoad/godot_dialogue_manager","http_status":200,"license_from_source":"MIT","archived":false,"pushed_at":"2026-11-29T09:43:15Z","description":"A powerful nonlinear dialogue system for Godot","html_url":"https://github.com/nathanhoad/godot_dialogue_manager","official_page_status":null,"notes":"GitHub 网页直连瞬时失败，已以官方 API 元数据核验仓库存在性与许可证。","example_check":{"url":"https://github.com/nathanhoad/godot_dialogue_manager/blob/main/docs/Nodes.md","status":200}},"sources":["https://github.com/godotengine/awesome-godot","https://api.github.com/repos/nathanhoad/godot_dialogue_manager","https://github.com/nathanhoad/godot_dialogue_manager/blob/main/LICENSE"],"discovered_via":["https://github.com/godotengine/awesome-godot"],"verified_at":"2026-12-02","license_url":"https://github.com/nathanhoad/godot_dialogue_manager/blob/main/LICENSE","open_source":true},{"id":"twine","name":"Twine","category":"对话与叙事","type":"开源编辑器（网页）","purpose":"浏览器里的互动小说编辑器：节点图组织段落，导出可直接玩的 HTML，无需编程即可做分支叙事原型。","aliases":["Twine","twinery","互动小说工具","SugarCube","Harlowe"],"engines":["引擎无关（导出 HTML；可作叙事原型再移植到引擎）"],"scenarios":"纯文字分支游戏、叙事原型验证、Game Jam 快速出可玩文本；也常被用作给引擎对话系统打草稿。","limitation":"产物是网页而非引擎资源，接入 Unity/Godot 需转换或自写解析；复杂演出/图像能力有限。","official_url":"https://twinery.org/","compatibility":"浏览器使用；导出 HTML","license":"GPL-3.0","example_url":"https://twinery.org/2guide/","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/klembot/twinejs","http_status":200,"license_from_source":"GPL-3.0","archived":false,"pushed_at":"2026-10-07T02:00:51Z","description":"Twine, a tool for telling interactive, nonlinear stories","html_url":"https://github.com/klembot/twinejs","official_page_status":200,"example_check":{"url":"https://twinery.org/2guide/","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://api.github.com/repos/klembot/twinejs","https://github.com/klembot/twinejs/blob/develop/LICENSE"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://github.com/klembot/twinejs/blob/develop/LICENSE","open_source":true},{"id":"pixelcrushers-dialogue-system","name":"Dialogue System for Unity（Pixel Crushers）","category":"对话与叙事","type":"商业插件（Unity）","purpose":"Unity 全功能对话框架：可视化分支编辑、任务系统、本地化、与主流 UI/存档方案集成。","aliases":["Pixel Crushers","Dialogue System","Unity 对话插件"],"engines":["Unity"],"scenarios":"商业 RPG/视觉小说需要「对话+任务+存档+本地化」一站式方案、且愿意付费换完整度与支持时。","limitation":"付费资产（价格以 Asset Store 为准）；功能庞大、概念多，小项目可能用不到十一，学习成本不低。","official_url":"https://www.pixelcrushers.com/dialogue-system/","compatibility":"Unity（以官网为准）","license":"商业许可（Asset Store）","example_url":"https://www.pixelcrushers.com/dialogue_system/manual/html/","verification":{"date":"2026-12-02","method":"官方网页 HTTP 核验","checked_url":"https://www.pixelcrushers.com/dialogue-system/","http_status":200,"title":"Dialogue System for Unity - Pixel Crushers","example_check":{"url":"https://www.pixelcrushers.com/dialogue_system/manual/html/","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://www.pixelcrushers.com/dialogue-system/"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"","open_source":false},{"id":"unreal-behavior-tree","name":"Unreal Behavior Tree（行为树）","category":"NPC 行为","type":"引擎内置功能","purpose":"Unreal 内置可视化行为树：黑板变量 + 组合/装饰器节点，配 AI Perception 做敌人 AI。","aliases":["UE 行为树","Behavior Tree","Blackboard","虚幻 AI"],"engines":["Unreal Engine 5.x"],"scenarios":"UE 项目敌人/同伴 AI 的标准做法：编辑器内可视化调试运行时节点状态，与感知系统无缝集成。","limitation":"行为树资产与 UE 深度绑定；复杂状态逻辑常需配合 EQS/状态树，纯蓝图做大规模 AI 维护成本高。","official_url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-trees-in-unreal-engine","compatibility":"UE4 / UE5","license":"随 Unreal 引擎许可（EULA）","example_url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-trees-quick-start-guide-in-unreal-engine","verification":{"date":"2026-12-02","method":"官方网页 HTTP 核验","checked_url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-trees-in-unreal-engine","http_status":200,"title":"Behavior Trees in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community","example_check":{"url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-trees-quick-start-guide-in-unreal-engine","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-trees-in-unreal-engine"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"","open_source":false},{"id":"unity-behavior","name":"Unity Behavior（官方行为树包）","category":"NPC 行为","type":"引擎内置功能（官方包）","purpose":"Unity 官方可视化行为树工具（原 Muse Behavior）：图形化编排 NPC 决策，支持自定义节点与运行时调试。","aliases":["Unity Behavior","Muse Behavior","Unity 行为树"],"engines":["Unity 6"],"scenarios":"Unity 6 项目想要官方维护、与引擎集成好的可视化 AI 方案，替代第三方付费行为树插件。","limitation":"要求 Unity 6；包迭代较快，旧版文档/示例可能与当前 API 有出入，接入前核对所用版本。","official_url":"https://docs.unity3d.com/Manual/com.unity.behavior.html","compatibility":"Unity 6（com.unity.behavior）","license":"Unity 官方包许可（随引擎）","example_url":"https://docs.unity3d.com/Packages/com.unity.behavior@1.0/manual/index.html","verification":{"date":"2026-12-02","method":"官方网页 HTTP 核验","checked_url":"https://docs.unity3d.com/Manual/com.unity.behavior.html","http_status":200,"title":"Behavior • Released packages • 6000.6 • Unity Editor","example_check":{"url":"https://docs.unity3d.com/Packages/com.unity.behavior@1.0/manual/index.html","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://docs.unity3d.com/Manual/com.unity.behavior.html"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"","open_source":false},{"id":"beehave","name":"Beehave","category":"NPC 行为","type":"开源插件（Godot）","purpose":"Godot 可视化行为树插件：节点树即行为树，支持自定义任务/条件节点与运行时调试监视。","aliases":["Beehave","Godot 行为树","bitbrain beehave"],"engines":["Godot 4.x"],"scenarios":"Godot 项目做敌人 AI、同伴行为的标准开源选择；纯 GDScript，AI 助手可直接读写节点逻辑。","limitation":"行为树范式本身不适合强状态机场景（如复杂动画状态）；大规模 AI 需自行做性能分层。","official_url":"https://github.com/bitbrain/beehave","compatibility":"Godot 4.x","license":"MIT","example_url":"https://bitbrain.github.io/beehave/","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/bitbrain/beehave","http_status":200,"license_from_source":"MIT","archived":false,"pushed_at":"2026-09-20T21:03:24Z","description":"🐝 behavior tree AI for Godot Engine","html_url":"https://github.com/bitbrain/beehave","official_page_status":200,"example_check":{"url":"https://bitbrain.github.io/beehave/","status":200}},"sources":["https://github.com/godotengine/awesome-godot","https://api.github.com/repos/bitbrain/beehave","https://github.com/bitbrain/beehave/blob/godot-4.x/LICENSE"],"discovered_via":["https://github.com/godotengine/awesome-godot"],"verified_at":"2026-12-02","license_url":"https://github.com/bitbrain/beehave/blob/godot-4.x/LICENSE","open_source":true},{"id":"limboai","name":"LimboAI","category":"NPC 行为","type":"开源插件（Godot，C++/GDExtension）","purpose":"Godot 高性能行为树 + 分层状态机（HSM）框架，C++ 实现，带可视化编辑器与调试器。","aliases":["LimboAI","Godot HSM","Godot 状态机 行为树"],"engines":["Godot 4.x（GDScript / C#）"],"scenarios":"需要行为树与状态机混合建模（BT 管决策、HSM 管动作状态）且在意性能的 Godot 项目。","limitation":"以 GDExtension/模块分发，部分平台（Web 导出）支持情况需查文档；概念比纯 GDScript 插件多。","official_url":"https://github.com/limbonaut/limboai","compatibility":"Godot 4.x（以仓库发布说明为准）","license":"MIT","example_url":"https://limboai.readthedocs.io/","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/limbonaut/limboai","http_status":200,"license_from_source":"MIT","archived":false,"pushed_at":"2026-11-29T13:42:06Z","description":"LimboAI - Behavior Trees and State Machines for Godot 4","html_url":"https://github.com/limbonaut/limboai","official_page_status":200,"example_check":{"url":"https://limboai.readthedocs.io/","status":200}},"sources":["https://github.com/godotengine/awesome-godot","https://api.github.com/repos/limbonaut/limboai","https://github.com/limbonaut/limboai/blob/master/LICENSE.md"],"discovered_via":["https://github.com/godotengine/awesome-godot"],"verified_at":"2026-12-02","license_url":"https://github.com/limbonaut/limboai/blob/master/LICENSE.md","open_source":true},{"id":"crashkonijn-goap","name":"GOAP（CrashKonijn）","category":"NPC 行为","type":"开源库（Unity）","purpose":"Unity 的目标导向行动规划（GOAP）库：定义目标、条件与动作，NPC 自动规划行动序列。","aliases":["GOAP","Goal Oriented Action Planning","Unity 目标导向 AI","CrashKonijn"],"engines":["Unity（C#）"],"scenarios":"想要「涌现式」NPC 行为（如 F.E.A.R. 式战术 AI）而非手写行为树：给动作和前提，让 NPC 自己排计划。","limitation":"GOAP 调试与可预测性比行为树难，策划不易直观控制；需要理解规划器概念，上手门槛更高。","official_url":"https://github.com/crashkonijn/GOAP","compatibility":"Unity（以仓库为准）","license":"Apache-2.0","example_url":"https://github.com/crashkonijn/GOAP","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/crashkonijn/GOAP","http_status":200,"license_from_source":"Apache-2.0","archived":false,"pushed_at":"2026-10-21T07:24:59Z","description":"A multi-threaded GOAP system for Unity","html_url":"https://github.com/crashkonijn/GOAP","official_page_status":null,"notes":"文档站 crashkonijn.github.io/GOAP 与 crashkonijn.com/GOAP-Docs 均 404；以官方仓库（含 Demo 目录）为示例入口，GitHub API 核验 Apache-2.0。 GitHub 网页直连瞬时失败，已以官方 API 元数据核验仓库存在性与许可证。","example_check":{"url":"https://github.com/crashkonijn/GOAP","status":"与官方入口相同，已核验"}},"sources":["https://github.com/ellisonleao/magictools","https://api.github.com/repos/crashkonijn/GOAP","https://github.com/crashkonijn/GOAP/blob/master/LICENSE"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://github.com/crashkonijn/GOAP/blob/master/LICENSE","open_source":true},{"id":"godot-tween","name":"Godot Tween","category":"动画与特效","type":"引擎内置功能","purpose":"Godot 内置补间动画：create_tween() 链式调用即可做位移、缩放、颜色、着色器参数过渡。","aliases":["Godot Tween","create_tween","Godot 补间","Godot 缓动"],"engines":["Godot 4.x"],"scenarios":"UI 动效、拾取反馈、镜头推拉等程序化动画；无需 AnimationPlayer 资产，代码即动画，AI 生成成本极低。","limitation":"4.x 的 Tween  API 与 3.x 完全不同，旧教程不可用；复杂多轨动画仍应交给 AnimationPlayer。","official_url":"https://docs.godotengine.org/en/stable/classes/class_tween.html","compatibility":"Godot 4.x","license":"MIT（随 Godot 引擎）","example_url":"https://docs.godotengine.org/en/stable/tutorials/animation/index.html","verification":{"date":"2026-12-02","method":"官方网页 HTTP 核验","checked_url":"https://docs.godotengine.org/en/stable/classes/class_tween.html","http_status":200,"title":"Tween &mdash; Godot Engine (stable) documentation in English","example_check":{"url":"https://docs.godotengine.org/en/stable/tutorials/animation/index.html","status":200}},"sources":["https://github.com/godotengine/awesome-godot","https://docs.godotengine.org/en/stable/classes/class_tween.html","https://github.com/godotengine/godot/blob/master/LICENSE.txt"],"discovered_via":["https://github.com/godotengine/awesome-godot"],"verified_at":"2026-12-02","license_url":"https://github.com/godotengine/godot/blob/master/LICENSE.txt","open_source":true},{"id":"dotween","name":"DOTween","category":"动画与特效","type":"自定义许可插件","purpose":"Unity 最流行的补间动画库：transform.DOMove() 一行搞定移动/旋转/颜色/UI 缓动，支持序列与回调。","aliases":["DOTween","Unity 补间","Demigiant","LeanTween 替代品"],"engines":["Unity（C#）"],"scenarios":"Unity 程序化动效事实标准；免费功能已覆盖绝大多数 indie 需求，文档与社区示例极多。","limitation":"部分高级功能（如 DOTween Pro 的可视化路径编辑）付费；初始化需先 DOTween.Init()，与 IL2CPP 裁剪配置偶有坑。","official_url":"https://dotween.demigiant.com/","compatibility":"Unity（以官网为准）","license":"自定义许可（可免费商用/非商用，条款见官网 license 页）+ 付费 Pro","example_url":"https://dotween.demigiant.com/documentation.php","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/Demigiant/dotween","http_status":200,"license_from_source":null,"archived":false,"pushed_at":"2026-07-26T08:38:20Z","description":"A Unity C# animation engine. HOTween v2","html_url":"https://github.com/Demigiant/dotween","official_page_status":200,"notes":"仓库 LICENSE 文件核验：免费用于商业与非商业项目，完整条款在 dotween.demigiant.com/license.php。","example_check":{"url":"https://dotween.demigiant.com/documentation.php","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://api.github.com/repos/Demigiant/dotween","https://dotween.demigiant.com/license.php"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://dotween.demigiant.com/license.php","open_source":false},{"id":"spine","name":"Spine","category":"动画与特效","type":"商业编辑器与专用许可运行时","purpose":"专业 2D 骨骼动画工具：网格变形、IK、皮肤混合，运行时覆盖几乎所有主流引擎。","aliases":["Spine","2D 骨骼动画","Esoteric Software"],"engines":["Unity / Unreal / Godot / 网页（官方或社区运行时）"],"scenarios":"需要高品质 2D 角色动画（换装、表情、柔体飘动）的项目；行业招聘与外包管线成熟。","limitation":"编辑器付费（Essential/Pro 两档）；运行时许可要求持有编辑器授权，团队每人都要用需各自购买。","official_url":"https://esotericsoftware.com/","compatibility":"运行时见官网列表","license":"商业编辑器许可 + Spine Runtimes License","example_url":"https://esotericsoftware.com/spine-runtimes","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/EsotericSoftware/spine-runtimes","http_status":200,"license_from_source":null,"archived":false,"pushed_at":"2026-12-01T19:54:44Z","description":"2D skeletal animation runtimes for Spine.","html_url":"https://github.com/EsotericSoftware/spine-runtimes","official_page_status":200,"example_check":{"url":"https://esotericsoftware.com/spine-runtimes","status":200}},"sources":["https://github.com/godotengine/awesome-godot","https://github.com/ellisonleao/magictools","https://api.github.com/repos/EsotericSoftware/spine-runtimes","https://esotericsoftware.com/spine-runtimes-license"],"discovered_via":["https://github.com/godotengine/awesome-godot","https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://esotericsoftware.com/spine-runtimes-license","open_source":false},{"id":"dragonbones","name":"DragonBones","category":"动画与特效","type":"开源运行时（DragonBonesJS）","purpose":"在游戏里播放二维骨骼动画。此处许可对应 DragonBonesJS 运行时。","aliases":["DragonBones","龙骨","免费骨骼动画"],"engines":["Unity / Cocos / 网页等（多运行时）"],"scenarios":"想要骨骼动画但不想付 Spine 授权费的 indie；旧项目迁移与中文社区资料较多。","limitation":"编辑器与运行时近年更新缓慢，新引擎版本兼容性需自行验证；高级网格/约束能力弱于 Spine。","official_url":"https://dragonbones.github.io/","compatibility":"以各运行时仓库为准","license":"MIT（DragonBonesJS 运行时）","example_url":"https://github.com/DragonBones/DragonBonesCPP","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/DragonBones/DragonBonesCPP","http_status":200,"license_from_source":"MIT","archived":false,"pushed_at":"2025-07-04T05:19:54Z","description":"DragonBones C++ Runtime","html_url":"https://github.com/DragonBones/DragonBonesCPP","official_page_status":null,"notes":"dragonbones.com 在本执行网络不可达；官方网站 dragonbones.github.io（标题：龙骨 - DragonBones 官方网站）核验 200；运行时仓库 DragonBones/DragonBonesCPP 经 GitHub API 核验 MIT。 GitHub 网页直连瞬时失败，已以官方 API 元数据核验仓库存在性与许可证。 示例链接首轮瞬时失败，二次核验 HTTP 200。","example_check":{"url":"https://github.com/DragonBones/DragonBonesCPP","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://api.github.com/repos/DragonBones/DragonBonesCPP","https://github.com/DragonBones/DragonBonesJS/blob/master/LICENSE"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://github.com/DragonBones/DragonBonesJS/blob/master/LICENSE","open_source":true},{"id":"godot-animationtree","name":"Godot AnimationTree / AnimationPlayer","category":"动画与特效","type":"引擎内置功能","purpose":"Godot 内置动画系统：AnimationPlayer 做关键帧动画，AnimationTree 用状态机/混合空间组合动画。","aliases":["Godot AnimationTree","AnimationPlayer","Godot 动画状态机","Godot 混合空间"],"engines":["Godot 4.x"],"scenarios":"角色走跑跳混合、攻击连段状态切换；与引擎骨骼、IK 深度集成，无需第三方插件。","limitation":"2D 骨骼动画能力有限（需 Skeleton2D 手动搭）；复杂混合树调试不如专门工具直观。","official_url":"https://docs.godotengine.org/en/stable/tutorials/animation/animation_tree.html","compatibility":"Godot 4.x","license":"MIT（随 Godot 引擎）","example_url":"https://docs.godotengine.org/en/stable/tutorials/animation/introduction.html","verification":{"date":"2026-12-02","method":"官方网页 HTTP 核验","checked_url":"https://docs.godotengine.org/en/stable/tutorials/animation/animation_tree.html","http_status":200,"title":"Using AnimationTree &mdash; Godot Engine (stable) documentation in English","example_check":{"url":"https://docs.godotengine.org/en/stable/tutorials/animation/introduction.html","status":200}},"sources":["https://github.com/godotengine/awesome-godot","https://docs.godotengine.org/en/stable/tutorials/animation/animation_tree.html","https://github.com/godotengine/godot/blob/master/LICENSE.txt"],"discovered_via":["https://github.com/godotengine/awesome-godot"],"verified_at":"2026-12-02","license_url":"https://github.com/godotengine/godot/blob/master/LICENSE.txt","open_source":true},{"id":"unreal-niagara","name":"Unreal Niagara","category":"动画与特效","type":"引擎内置功能","purpose":"Unreal 的模块化粒子/特效系统：可视化节点编排发射器，支持 GPU 模拟与数据接口。","aliases":["Niagara","UE 粒子","UE 特效","虚幻 VFX"],"engines":["Unreal Engine 5.x"],"scenarios":"UE 项目技能特效、环境粒子、屏幕后处理级 VFX 的默认方案；模板与学习资源丰富。","limitation":"节点概念多、上手陡；移动端/低端设备需控制 GPU 粒子与 overdraw，2D 项目基本用不上。","official_url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/niagara-effects-in-unreal-engine","compatibility":"UE5（UE4.25+ 引入）","license":"随 Unreal 引擎许可（EULA）","example_url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-niagara-effects-for-unreal-engine","verification":{"date":"2026-12-02","method":"官方网页 HTTP 核验","checked_url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/niagara-effects-in-unreal-engine","http_status":200,"title":"","example_check":{"url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-niagara-effects-for-unreal-engine","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://dev.epicgames.com/documentation/en-us/unreal-engine/niagara-effects-in-unreal-engine"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"","open_source":false},{"id":"effekseer","name":"Effekseer","category":"动画与特效","type":"开源特效编辑器 + 运行时","purpose":"开源粒子特效编辑器与运行时，可视化编辑技能/环境特效，支持 Unity、Unreal、自研引擎等。","aliases":["Effekseer","开源粒子编辑器","特效编辑器"],"engines":["Unity / Unreal / Cocos2d-x / DXLibrary / 自研（C++）"],"scenarios":"想要独立于引擎的特效资产管线、或给自研/小众引擎加可视化粒子编辑时的开源选择。","limitation":"编辑器体验与生态资源不及 Niagara/Unity VFX Graph；Godot 官方无运行时（社区方案需自行评估）。","official_url":"https://effekseer.github.io/","compatibility":"以官网运行时列表为准","license":"MIT","example_url":"https://github.com/effekseer/Effekseer","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/effekseer/Effekseer","http_status":200,"license_from_source":"MIT","archived":false,"pushed_at":"2026-10-30T14:06:47Z","description":null,"html_url":"https://github.com/effekseer/Effekseer","official_page_status":200,"example_check":{"url":"https://github.com/effekseer/Effekseer","status":200}},"sources":["https://github.com/godotengine/awesome-godot","https://github.com/ellisonleao/magictools","https://api.github.com/repos/effekseer/Effekseer","https://github.com/effekseer/Effekseer/blob/master/LICENSE"],"discovered_via":["https://github.com/godotengine/awesome-godot","https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://github.com/effekseer/Effekseer/blob/master/LICENSE","open_source":true},{"id":"gsap","name":"GSAP（GreenSock）","category":"动画与特效","type":"自定义许可库","purpose":"网页动画事实标准：时间轴、缓动、ScrollTrigger 等插件，做 UI 动效与网页游戏演出极其顺手。","aliases":["GSAP","GreenSock","TweenMax","ScrollTrigger"],"engines":["JavaScript / TypeScript（浏览器）"],"scenarios":"网页游戏/游戏官网的补间与时间轴动画；与 PixiJS、three.js、DOM 均可驱动。","limitation":"非 OSI 开源许可；许可禁止将 GSAP 用于与 Webflow 竞争的可视化动画搭建工具，常规游戏/网页商用免费，接入前读一遍条款。","official_url":"https://gsap.com/","compatibility":"浏览器","license":"GreenSock Standard License（2025-04-30 生效：免费，含商用与全部插件）","example_url":"https://gsap.com/docs/v3/","verification":{"date":"2026-12-02","method":"官网 + 仓库 README 许可链接核验","checked_url":"https://gsap.com/","http_status":200,"notes":"仓库 README 指向 gsap.com/standard-license；官方 3.13 发布说明确认全部插件（含原 Club 付费插件）免费可商用。","example_check":{"url":"https://gsap.com/docs/v3/","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://gsap.com/","https://gsap.com/standard-license","https://gsap.com/blog/3-13/"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://gsap.com/standard-license","open_source":false},{"id":"godot-control","name":"Godot Control 节点（容器 UI）","category":"UI 与输入","type":"引擎内置功能","purpose":"Godot 内置 UI 体系：Container 自动布局 + 主题（Theme）+ 锚点，做菜单/HUD/背包无需第三方。","aliases":["Godot UI","Control 节点","Godot 容器布局","Godot Theme"],"engines":["Godot 4.x"],"scenarios":"Godot 项目全部常规 UI；焦点导航天然支持手柄，九宫格、富文本、本地化内置。","limitation":"复杂动态列表/虚拟滚动需自己优化；默认控件外观朴素，商业级视觉需自制 Theme。","official_url":"https://docs.godotengine.org/en/stable/tutorials/ui/index.html","compatibility":"Godot 4.x","license":"MIT（随 Godot 引擎）","example_url":"https://docs.godotengine.org/en/stable/getting_started/first_2d_game/index.html","verification":{"date":"2026-12-02","method":"官方网页 HTTP 核验","checked_url":"https://docs.godotengine.org/en/stable/tutorials/ui/index.html","http_status":200,"title":"User interface (UI) &mdash; Godot Engine (stable) documentation in English","example_check":{"url":"https://docs.godotengine.org/en/stable/getting_started/first_2d_game/index.html","status":200}},"sources":["https://github.com/godotengine/awesome-godot","https://docs.godotengine.org/en/stable/tutorials/ui/index.html","https://github.com/godotengine/godot/blob/master/LICENSE.txt"],"discovered_via":["https://github.com/godotengine/awesome-godot"],"verified_at":"2026-12-02","license_url":"https://github.com/godotengine/godot/blob/master/LICENSE.txt","open_source":true},{"id":"unity-ui-toolkit","name":"Unity UI Toolkit","category":"UI 与输入","type":"引擎内置功能（官方包）","purpose":"Unity 新一代 UI：UXML 结构 + USS 样式（类 HTML/CSS），同时用于运行时 UI 与编辑器扩展。","aliases":["UI Toolkit","UIElements","UXML","USS"],"engines":["Unity 2021+ / Unity 6"],"scenarios":"复杂工具型 UI、编辑器扩展、愿意用 Web 式布局思维的团队；数据绑定与样式复用优于 uGUI。","limitation":"世界空间 UI、部分运行时特效支持仍不如 uGUI 成熟；团队需学 UXML/USS，旧 uGUI 资产不能直接迁移。","official_url":"https://docs.unity3d.com/Manual/UIElements.html","compatibility":"Unity 2021.3+（运行时 UI 建议 Unity 6）","license":"Unity 官方包许可（随引擎）","example_url":"https://docs.unity3d.com/Manual/UIBuilder.html","verification":{"date":"2026-12-02","method":"官方网页 HTTP 核验","checked_url":"https://docs.unity3d.com/Manual/UIElements.html","http_status":200,"title":"UI Toolkit • UI systems • 6000.6 • Unity Editor","example_check":{"url":"https://docs.unity3d.com/Manual/UIBuilder.html","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://docs.unity3d.com/Manual/UIElements.html"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"","open_source":false},{"id":"unreal-umg","name":"Unreal UMG（UI 设计器）","category":"UI 与输入","type":"引擎内置功能","purpose":"Unreal 内置可视化 UI 设计器：拖控件、做动画、蓝图绑定数据，配 CommonUI 支持多输入设备。","aliases":["UMG","UE UI","Widget Blueprint","虚幻 UI"],"engines":["Unreal Engine 5.x"],"scenarios":"UE 项目 HUD/菜单标准方案；与 Slate 底层、输入路由、本地化管线集成。","limitation":"控件动画与复杂布局靠蓝图维护较繁琐；手柄焦点管理建议上 CommonUI，学习成本额外增加。","official_url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-ui-designer-in-unreal-engine","compatibility":"UE4 / UE5","license":"随 Unreal 引擎许可（EULA）","example_url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-ui-designer-quick-start-guide-in-unreal-engine","verification":{"date":"2026-12-02","method":"官方网页 HTTP 核验","checked_url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-ui-designer-in-unreal-engine","http_status":200,"title":"","example_check":{"url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-ui-designer-quick-start-guide-in-unreal-engine","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-ui-designer-in-unreal-engine"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"","open_source":false},{"id":"dear-imgui","name":"Dear ImGui","category":"UI 与输入","type":"开源库（C++，即时模式 GUI）","purpose":"即时模式调试 UI 库：每帧用几行代码画出参数面板、监视器与工具窗口，游戏内调试神器。","aliases":["ImGui","Dear ImGui","即时模式 GUI","调试面板"],"engines":["C++（跨引擎；Unity/Godot/网页有社区绑定）"],"scenarios":"自研引擎或原生项目的调试面板、关卡编辑器原型、AI 参数实时调节；接入只需渲染后端几个函数。","limitation":"默认风格不适合玩家-facing 正式 UI；中文显示需自行加载字体图集，手柄支持弱。","official_url":"https://github.com/ocornut/imgui","compatibility":"C++，跨平台","license":"MIT","example_url":"https://github.com/ocornut/imgui/wiki/Getting-Started","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/ocornut/imgui","http_status":200,"license_from_source":"MIT","archived":false,"pushed_at":"2026-12-01T21:41:43Z","description":"Dear ImGui: Bloat-free Graphical User interface for C++ with minimal dependencies","html_url":"https://github.com/ocornut/imgui","official_page_status":200,"example_check":{"url":"https://github.com/ocornut/imgui/wiki/Getting-Started","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://api.github.com/repos/ocornut/imgui","https://github.com/ocornut/imgui/blob/master/LICENSE.txt"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://github.com/ocornut/imgui/blob/master/LICENSE.txt","open_source":true},{"id":"fairygui","name":"FairyGUI","category":"UI 与输入","type":"开源编辑器 + 运行时（多引擎）","purpose":"跨引擎 UI 编辑器：美术在独立编辑器里拼 UI、做动效，导出后由 Unity/Unreal/Cocos 等运行时加载。","aliases":["FairyGUI","FGUI","跨引擎 UI 编辑器"],"engines":["Unity / Unreal / Cocos / Laya 等"],"scenarios":"UI 量大、美术与程序分工明确的商业手游/独立项目；UI 资产与引擎解耦，换引擎成本低。","limitation":"需学专属编辑器与组件概念；运行时与引擎版本兼容性要盯发布说明，社区规模小于原生 UI 方案。","official_url":"https://www.fairygui.com/","compatibility":"以官网各运行时为准","license":"MIT（Unity 实现）","example_url":"https://www.fairygui.com/docs/editor","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/fairygui/FairyGUI-unity","http_status":200,"license_from_source":"MIT","archived":false,"pushed_at":"2026-02-03T09:04:06Z","description":"A flexible UI framework for Unity","html_url":"https://github.com/fairygui/FairyGUI-unity","official_page_status":200,"example_check":{"url":"https://www.fairygui.com/docs/editor","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://api.github.com/repos/fairygui/FairyGUI-unity","https://github.com/fairygui/FairyGUI-unity/blob/master/LICENSE"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://github.com/fairygui/FairyGUI-unity/blob/master/LICENSE","open_source":true},{"id":"unity-input-system","name":"Unity Input System（新输入系统）","category":"UI 与输入","type":"引擎内置功能（官方包）","purpose":"Unity 新输入系统：Action 抽象 + 绑定表，一套逻辑同时支持键鼠/手柄/触屏，带运行时重绑定。","aliases":["Input System","新输入系统","Input Actions","Unity 手柄支持"],"engines":["Unity 2019.4+ / Unity 6"],"scenarios":"需要多设备、可改键、本地多人的项目；PlayerInput 组件让 AI 生成的控制代码与设备无关。","limitation":"与旧 Input Manager 思维差异大，旧教程混用易踩坑；移动端虚拟摇杆等仍需自搭或第三方。","official_url":"https://docs.unity3d.com/Manual/com.unity.inputsystem.html","compatibility":"Unity 2019.4+（com.unity.inputsystem）","license":"Unity 官方包许可（随引擎）","example_url":"https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/manual/QuickStartGuide.html","verification":{"date":"2026-12-02","method":"官方网页 HTTP 核验","checked_url":"https://docs.unity3d.com/Manual/com.unity.inputsystem.html","http_status":200,"title":"Input System • Released packages • 6000.6 • Unity Editor","example_check":{"url":"https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/manual/QuickStartGuide.html","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://docs.unity3d.com/Manual/com.unity.inputsystem.html"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"","open_source":false},{"id":"fmod","name":"FMOD","category":"音频","type":"商业音频中间件（indie 免费档）","purpose":"音频中间件：音效师在 FMOD Studio 里做自适应音乐/混音/参数化音效，程序只触发事件。","aliases":["FMOD","FMOD Studio","游戏音频中间件"],"engines":["Unity / Unreal / Godot（社区集成）/ 自研（C/C++ API）"],"scenarios":"需要互动音乐（战斗/探索无缝切换）、复杂混音总线的中型以上项目；音频与代码彻底解耦。","limitation":"商业授权按收入分档（indie 免费档有收入/预算门槛，以官网为准）；小项目用引擎自带音频可能更省事。","official_url":"https://www.fmod.com/","compatibility":"Unity/Unreal 官方集成；Godot 社区集成","license":"商业许可（含免费 indie 档）","example_url":"https://www.fmod.com/docs","verification":{"date":"2026-12-02","method":"官方网页 HTTP 核验","checked_url":"https://www.fmod.com/","http_status":200,"title":"","example_check":{"url":"https://www.fmod.com/docs","status":200}},"sources":["https://github.com/godotengine/awesome-godot","https://github.com/ellisonleao/magictools","https://www.fmod.com/"],"discovered_via":["https://github.com/godotengine/awesome-godot","https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"","open_source":false},{"id":"wwise","name":"Wwise（Audiokinetic）","category":"音频","type":"商业音频中间件","purpose":"3A 工业标准音频中间件：声音设计、互动音乐、空间音频与性能分析全链路工具。","aliases":["Wwise","Audiokinetic","音频中间件"],"engines":["Unity / Unreal / 自研（多语言 API）"],"scenarios":"有专职音效师、目标主机/3A 管线的项目；Unity/Unreal 官方集成成熟，文档与认证课程齐全。","limitation":"授权按项目预算分档、门槛以官网为准；概念体系庞大，单人 indie 学习成本高，小项目用引擎自带音频可能更省事。","official_url":"https://www.audiokinetic.com/wwise/","compatibility":"Unity/Unreal 官方集成","license":"商业许可，按项目分档","example_url":"https://github.com/audiokinetic/Gyms","verified_entry_url":"https://github.com/audiokinetic/Gyms","verification":{"date":"2026-12-02","method":"官方 GitHub 组织与示例仓库核验","checked_url":"https://github.com/audiokinetic/Gyms","http_status":200,"notes":"audiokinetic.com 返回 202 反爬校验；官方 GitHub 组织 audiokinetic 可访问，Gyms 为 Wwise Unity/Unreal 集成官方示例工程。","verified_entry_url":"https://github.com/audiokinetic/Gyms","example_check":{"url":"https://github.com/audiokinetic/Gyms","status":200}},"sources":["https://github.com/godotengine/awesome-godot","https://github.com/ellisonleao/magictools","https://github.com/audiokinetic/Gyms"],"discovered_via":["https://github.com/godotengine/awesome-godot","https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"","open_source":false},{"id":"howler-js","name":"howler.js","category":"音频","type":"开源库（JavaScript）","purpose":"网页音频库：统一 Web Audio/HTML5 Audio，处理自动播放解锁、精灵图音频、音量/循环/淡入淡出。","aliases":["howler","howler.js","JS 音频","网页音效"],"engines":["JavaScript（浏览器）"],"scenarios":"Phaser/PixiJS/纯网页游戏的音效与背景音乐；移动端浏览器音频兼容性坑由它兜底。","limitation":"无混音总线/自适应音乐等中间件能力；空间音频只有基础定位，复杂音频设计需自写。","official_url":"https://github.com/goldfire/howler.js","compatibility":"浏览器","license":"MIT","example_url":"https://howlerjs.com/","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/goldfire/howler.js","http_status":200,"license_from_source":"MIT","archived":false,"pushed_at":"2025-11-23T23:49:01Z","description":"Javascript audio library for the modern web.","html_url":"https://github.com/goldfire/howler.js","official_page_status":200,"example_check":{"url":"https://howlerjs.com/","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://api.github.com/repos/goldfire/howler.js","https://github.com/goldfire/howler.js/blob/master/LICENSE.md"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://github.com/goldfire/howler.js/blob/master/LICENSE.md","open_source":true},{"id":"godot-audio","name":"Godot 音频总线（AudioStreamPlayer + Buses）","category":"音频","type":"引擎内置功能","purpose":"Godot 内置音频：AudioStreamPlayer 播放 + 总线混音/效果链（混响、压缩、EQ），支持区域音频与多普勒。","aliases":["Godot 音频","Audio Bus","Godot 混音","AudioStreamPlayer"],"engines":["Godot 4.x"],"scenarios":"indie 项目绝大多数音频需求：分组音量、音效链、音乐交叉淡化都能用总线搭出来，零授权成本。","limitation":"无自适应音乐编排工具，互动音乐需代码拼接；音频资产管线（批量导入/响度标准化）要自建。","official_url":"https://docs.godotengine.org/en/stable/tutorials/audio/audio_buses.html","compatibility":"Godot 4.x","license":"MIT（随 Godot 引擎）","example_url":"https://docs.godotengine.org/en/stable/tutorials/audio/audio_streams.html","verification":{"date":"2026-12-02","method":"官方网页 HTTP 核验","checked_url":"https://docs.godotengine.org/en/stable/tutorials/audio/audio_buses.html","http_status":200,"title":"Audio buses &mdash; Godot Engine (stable) documentation in English","example_check":{"url":"https://docs.godotengine.org/en/stable/tutorials/audio/audio_streams.html","status":200}},"sources":["https://github.com/godotengine/awesome-godot","https://docs.godotengine.org/en/stable/tutorials/audio/audio_buses.html","https://github.com/godotengine/godot/blob/master/LICENSE.txt"],"discovered_via":["https://github.com/godotengine/awesome-godot"],"verified_at":"2026-12-02","license_url":"https://github.com/godotengine/godot/blob/master/LICENSE.txt","open_source":true},{"id":"easy-save","name":"Easy Save 3（Easy Save - The Complete Save Game & Data Serializer System）","category":"存档与数据","type":"商业插件（Unity）","purpose":"Unity 存档插件：几行 API 保存/加载几乎任意类型，支持加密、云存档与 PlayMaker 集成。","aliases":["Easy Save","ES3","Unity 存档插件","Moodkie"],"engines":["Unity"],"scenarios":"不想自写序列化/版本迁移/加密的 Unity 项目；对 AI 辅助开发友好——让 AI 直接调 ES3.Save/Load 即可。","limitation":"付费资产；深度定制存档格式不如自写 JSON 灵活，跨引擎迁移数据需导出转换。","official_url":"https://assetstore.unity.com/packages/tools/utilities/easy-save-the-complete-save-game-data-serializer-system-768","compatibility":"Unity 2019.4+（Asset Store 标注原始版本 2019.4.38；最新 3.5.27，2026-07-18 发布）","license":"商业许可（标准 Asset Store EULA，付费资产）","example_url":"https://docs.moodkie.com/easy-save-3/getting-started/","verification":{"date":"2026-12-02","method":"官方 Asset Store 页面 + 官方文档 HTTP 核验","checked_url":"https://assetstore.unity.com/packages/tools/utilities/easy-save-the-complete-save-game-data-serializer-system-768","http_status":200,"notes":"moodkie.com/easysave3/ 旧产品页已 404；Asset Store 页面（Moodkie 发行）与 docs.moodkie.com 入门文档均核验 200。","example_check":{"url":"https://docs.moodkie.com/easy-save-3/getting-started/","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://assetstore.unity.com/packages/tools/utilities/easy-save-the-complete-save-game-data-serializer-system-768"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"","open_source":false},{"id":"newtonsoft-json","name":"Json.NET（Newtonsoft.Json）","category":"存档与数据","type":"开源库（C#）","purpose":".NET 生态最成熟的 JSON 序列化库，Unity 官方包直接可用，是自定义存档/配置数据的事实标准。","aliases":["Json.NET","Newtonsoft","Unity JSON","C# JSON 序列化"],"engines":["Unity / .NET（C#）"],"scenarios":"自写存档系统时的序列化底座：支持私有字段、多态、自定义转换器，比 JsonUtility 灵活得多。","limitation":"IL2CPP 下需注意链接裁剪与 AOT 序列化配置；Godot C# 亦可用但需自行管理依赖。","official_url":"https://github.com/JamesNK/Newtonsoft.Json","compatibility":".NET / Unity（com.unity.nuget.newtonsoft-json 官方包）","license":"MIT","example_url":"https://www.newtonsoft.com/json/help/html/SerializingJSON.htm","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/JamesNK/Newtonsoft.Json","http_status":200,"license_from_source":"MIT","archived":false,"pushed_at":"2026-11-10T10:01:56Z","description":"Json.NET is a popular high-performance JSON framework for .NET","html_url":"https://github.com/JamesNK/Newtonsoft.Json","official_page_status":200,"example_check":{"url":"https://www.newtonsoft.com/json/help/html/SerializingJSON.htm","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://api.github.com/repos/JamesNK/Newtonsoft.Json","https://github.com/JamesNK/Newtonsoft.Json/blob/master/LICENSE.md"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://github.com/JamesNK/Newtonsoft.Json/blob/master/LICENSE.md","open_source":true},{"id":"sqlite","name":"SQLite","category":"存档与数据","type":"开源嵌入式数据库","purpose":"单文件嵌入式 SQL 数据库：物品表、任务进度、本地化文本等结构化游戏数据的可靠存储。","aliases":["SQLite","sqlite3","游戏数据库","本地数据库"],"engines":["引擎无关（C API；Unity/Godot/网页均有绑定或 WASM 版）"],"scenarios":"数据量大、关系复杂（背包/图鉴/任务网）或需要查询/事务的项目；公有领域授权零负担。","limitation":"各引擎接入方式不同（Unity 需原生插件、Web 需 WASM）；简单键值存档用它属于过度设计。","official_url":"https://www.sqlite.org/","compatibility":"跨平台；Web 有官方 WASM 构建","license":"Public Domain（公有领域）","example_url":"https://github.com/sqlite/sqlite","verified_entry_url":"https://github.com/sqlite/sqlite","verification":{"date":"2026-12-02","method":"官方 Git 镜像 GitHub API + LICENSE.md 核验","checked_url":"https://api.github.com/repos/sqlite/sqlite","http_status":200,"notes":"sqlite.org 在本执行网络不可达；官方镜像 sqlite/sqlite 当日仍在同步（pushed 2026-12-02），LICENSE.md 明确 SQLite Is Public Domain。","verified_entry_url":"https://github.com/sqlite/sqlite","example_check":{"url":"https://github.com/sqlite/sqlite","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://api.github.com/repos/sqlite/sqlite","https://github.com/sqlite/sqlite","https://www.sqlite.org/copyright.html"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://www.sqlite.org/copyright.html","open_source":false},{"id":"unreal-savegame","name":"Unreal SaveGame（USaveGame）","category":"存档与数据","type":"引擎内置功能","purpose":"Unreal 内置存档框架：继承 USaveGame 定义数据，蓝图/C++ 一行保存到槽位，支持异步读写。","aliases":["UE 存档","SaveGame","SaveGameToSlot","虚幻存档"],"engines":["Unreal Engine 5.x"],"scenarios":"UE 项目默认存档方案：与对象序列化、平台存档目录集成，蓝图即可完成的存档流程。","limitation":"存档版本迁移（字段增删）需自己写升级逻辑；跨平台云存档要另接平台服务。","official_url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/saving-and-loading-your-game-in-unreal-engine","compatibility":"UE4 / UE5","license":"随 Unreal 引擎许可（EULA）","example_url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/saving-and-loading-your-game-in-unreal-engine","verification":{"date":"2026-12-02","method":"官方网页 HTTP 核验","checked_url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/saving-and-loading-your-game-in-unreal-engine","http_status":200,"title":"Saving and Loading Your Game in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community","example_check":{"url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/saving-and-loading-your-game-in-unreal-engine","status":"与官方入口相同，已核验"}},"sources":["https://github.com/ellisonleao/magictools","https://dev.epicgames.com/documentation/en-us/unreal-engine/saving-and-loading-your-game-in-unreal-engine"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"","open_source":false},{"id":"godot-save","name":"Godot 存档（ConfigFile / JSON / ResourceSaver）","category":"存档与数据","type":"引擎内置功能","purpose":"Godot 内置三条存档路线：ConfigFile 存设置、JSON 存通用数据、ResourceSaver 存自定义 Resource。","aliases":["Godot 存档","ConfigFile","Godot 保存游戏","ResourceSaver"],"engines":["Godot 4.x"],"scenarios":"Godot 项目零依赖存档；官方文档给出完整保存/加载示例，AI 可直接照写。","limitation":"ResourceSaver 存 .tres 有执行任意代码的安全风险（加载不可信存档需用 JSON）；版本迁移全靠自写。","official_url":"https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html","compatibility":"Godot 4.x","license":"MIT（随 Godot 引擎）","example_url":"https://docs.godotengine.org/en/stable/tutorials/io/data_paths.html","verification":{"date":"2026-12-02","method":"官方网页 HTTP 核验","checked_url":"https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html","http_status":200,"title":"Saving games &mdash; Godot Engine (stable) documentation in English","example_check":{"url":"https://docs.godotengine.org/en/stable/tutorials/io/data_paths.html","status":200}},"sources":["https://github.com/godotengine/awesome-godot","https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html","https://github.com/godotengine/godot/blob/master/LICENSE.txt"],"discovered_via":["https://github.com/godotengine/awesome-godot"],"verified_at":"2026-12-02","license_url":"https://github.com/godotengine/godot/blob/master/LICENSE.txt","open_source":true},{"id":"unity-ngo","name":"Netcode for GameObjects（NGO）","category":"多人联机","type":"引擎内置功能（官方包）","purpose":"Unity 官方高层联机框架：NetworkObject 同步、RPC、NetworkVariable，配 Relay/Lobby 服务快速开局。","aliases":["NGO","Netcode","Unity 官方联机","Unity Multiplayer"],"engines":["Unity 2021+ / Unity 6"],"scenarios":"Unity 合作/对战小游戏的官方路线；与 Unity Gaming Services（Relay、Lobby、Matchmaker）打通。","limitation":"大规模/高频同步性能弱于 FishNet/Mirror 的深度优化；Relay 等云服务超出免费额度后收费。","official_url":"https://docs.unity3d.com/Manual/com.unity.netcode.gameobjects.html","compatibility":"Unity 2021.3+（com.unity.netcode.gameobjects）","license":"Unity 官方包许可（随引擎）","example_url":"https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.0/manual/index.html","verification":{"date":"2026-12-02","method":"官方网页 HTTP 核验","checked_url":"https://docs.unity3d.com/Manual/com.unity.netcode.gameobjects.html","http_status":200,"title":"Netcode for GameObjects • Pre-release packages • 6000.6 • Unity Editor","example_check":{"url":"https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.0/manual/index.html","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://docs.unity3d.com/Manual/com.unity.netcode.gameobjects.html"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"","open_source":false},{"id":"mirror","name":"Mirror","category":"多人联机","type":"开源库（Unity）","purpose":"Unity 社区维护的高层联机库（uMMORPG 作者主导）：API 简洁、传输层可插拔，久经 MMO 级项目验证。","aliases":["Mirror","Mirror Networking","Unity 联机开源"],"engines":["Unity（C#）"],"scenarios":"想要免费开源、社区示例多、可长期自托管的 Unity 联机方案；从局域网到专用服务器都覆盖。","limitation":"权威服务器模式为主，P2P 打洞需自接传输；预测/回滚等高级特性不如 FishNet 内置完整。","official_url":"https://github.com/MirrorNetworking/Mirror","compatibility":"Unity 2022+（以仓库为准）","license":"MIT","example_url":"https://mirror-networking.gitbook.io/docs/","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/MirrorNetworking/Mirror","http_status":200,"license_from_source":"MIT","archived":false,"pushed_at":"2026-11-18T11:17:38Z","description":"#1 Open Source Unity Networking Library","html_url":"https://github.com/MirrorNetworking/Mirror","official_page_status":200,"example_check":{"url":"https://mirror-networking.gitbook.io/docs/","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://api.github.com/repos/MirrorNetworking/Mirror","https://github.com/MirrorNetworking/Mirror/blob/master/LICENSE"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://github.com/MirrorNetworking/Mirror/blob/master/LICENSE","open_source":true},{"id":"fishnet","name":"Fish-Networking（FishNet）","category":"多人联机","type":"自定义许可库","purpose":"Unity 高性能联机库：内置预测/回滚、对象嵌套、多传输与场景管理，免费版功能已很完整。","aliases":["FishNet","Fish-Networking","FirstGearGames"],"engines":["Unity（C#）"],"scenarios":"动作/射击类需要客户端预测与服务器回滚的 Unity 项目；性能与功能密度在开源方案里突出。","limitation":"概念与 API 较多，学习曲线高于 Mirror；个别高级功能在付费 Pro 版。","official_url":"https://github.com/FirstGearGames/FishNet","compatibility":"Unity 2022+（以仓库为准）","license":"自定义免费许可（游戏开发免费；不得用于同类联机方案产品）+ 付费 Pro","example_url":"https://fish-networking.gitbook.io/docs/","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/FirstGearGames/FishNet","http_status":200,"license_from_source":null,"archived":false,"pushed_at":"2026-12-02T02:46:48Z","description":"FishNet: Unity Networking Evolved. ","html_url":"https://github.com/FirstGearGames/FishNet","official_page_status":200,"notes":"仓库 LICENSE.md 核验：免费授权用于游戏/内容开发；禁止同类网络解决方案使用；Pro 购买者可向 ≤20 人团队分发。","example_check":{"url":"https://fish-networking.gitbook.io/docs/","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://api.github.com/repos/FirstGearGames/FishNet","https://github.com/FirstGearGames/FishNet/blob/main/LICENSE.md"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://github.com/FirstGearGames/FishNet/blob/main/LICENSE.md","open_source":false},{"id":"photon-fusion","name":"Photon Fusion","category":"多人联机","type":"商业服务","purpose":"Photon 的新一代联机 SDK：主机/服务器模式、客户端预测与 lag compensation，配套全球中继网络。","aliases":["Photon","Fusion","PUN（旧版）","Exit Games"],"engines":["Unity（官方）；Unreal/自研有 Photon 其他产品线"],"scenarios":"不想自建服务器、要快速上线全球联机的商业独立游戏；免费 CCU 额度够原型与小规模运营。","limitation":"按 CCU 订阅收费，规模扩大成本显著；核心同步逻辑依赖 Photon 云，数据与迁移自主性低。","official_url":"https://www.photonengine.com/fusion","compatibility":"Unity（以官网为准）","license":"SDK 免费（Asset Store 官方发行页核验）；云服务按 CCU 订阅，分档见官网","example_url":"","verified_entry_url":"https://assetstore.unity.com/packages/tools/network/photon-fusion-multiplayer-sdk-267958","verification":{"date":"2026-12-02","method":"官方 Asset Store 发行商页面 HTTP 核验","checked_url":"https://assetstore.unity.com/packages/tools/network/photon-fusion-multiplayer-sdk-267958","http_status":200,"notes":"photonengine.com 与 doc.photonengine.com 在本执行网络不可达；经 Photon Engine 官方 Asset Store 页面核验（免费 SDK，Unity Verified Solution）。文档入口见该页面链接。","verified_entry_url":"https://assetstore.unity.com/packages/tools/network/photon-fusion-multiplayer-sdk-267958","example_check":{"url":"","status":"未提供（见 notes）"}},"sources":["https://github.com/ellisonleao/magictools","https://assetstore.unity.com/packages/tools/network/photon-fusion-multiplayer-sdk-267958"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"","open_source":false},{"id":"godot-multiplayer","name":"Godot 高层多人 API（MultiplayerAPI + ENet）","category":"多人联机","type":"引擎内置功能","purpose":"Godot 内置联机：MultiplayerSynchronizer 同步属性、RPC 注解调用，ENet/WebSocket 传输开箱即用。","aliases":["Godot 联机","MultiplayerAPI","Godot RPC","ENet Godot"],"engines":["Godot 4.x"],"scenarios":"Godot 小型合作/局域网游戏零依赖起步；官方文档有完整 lobby+同步示例。","limitation":"无内置预测/回滚与匹配服务，竞技类需自写或引第三方；NAT 穿透要自建中继。","official_url":"https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html","compatibility":"Godot 4.x","license":"MIT（随 Godot 引擎）","example_url":"https://docs.godotengine.org/en/stable/tutorials/networking/index.html","verification":{"date":"2026-12-02","method":"官方网页 HTTP 核验","checked_url":"https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html","http_status":200,"title":"High-level multiplayer &mdash; Godot Engine (stable) documentation in English","example_check":{"url":"https://docs.godotengine.org/en/stable/tutorials/networking/index.html","status":200}},"sources":["https://github.com/godotengine/awesome-godot","https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html","https://github.com/godotengine/godot/blob/master/LICENSE.txt"],"discovered_via":["https://github.com/godotengine/awesome-godot"],"verified_at":"2026-12-02","license_url":"https://github.com/godotengine/godot/blob/master/LICENSE.txt","open_source":true},{"id":"nakama","name":"Nakama（Heroic Labs）","category":"多人联机","type":"开源游戏服务器（可托管）","purpose":"开源游戏后端：账号/好友/排行榜/匹配/实时对战/存储一体，Go 编写，可用 Lua/TS/Go 写服务器逻辑。","aliases":["Nakama","Heroic Labs","开源游戏服务器","游戏后端"],"engines":["引擎无关（Unity/Godot/网页官方或社区 SDK）"],"scenarios":"需要「账号+社交+排行榜+联机」整套后端又不想被 SaaS 绑定的团队；可自托管（Docker）或用官方云。","limitation":"自托管需运维（PostgreSQL/CockroachDB + 服务器集群）；实时战斗同步仍需客户端框架配合。","official_url":"https://github.com/heroiclabs/nakama","compatibility":"服务器 Go；客户端多语言 SDK","license":"Apache-2.0","example_url":"https://heroiclabs.com/docs/nakama/getting-started/","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/heroiclabs/nakama","http_status":200,"license_from_source":"Apache-2.0","archived":false,"pushed_at":"2026-12-01T10:17:56Z","description":"Scalable open-source game backend server: multiplayer, matchmaking, leaderboards, chat, and social features for games.","html_url":"https://github.com/heroiclabs/nakama","official_page_status":200,"notes":"heroiclabs.com 文档经 IPv4 重试核验 200；仓库 GitHub API 核验 Apache-2.0。 示例链接首轮瞬时失败，二次核验 HTTP 200。","example_check":{"url":"https://heroiclabs.com/docs/nakama/getting-started/","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://api.github.com/repos/heroiclabs/nakama","https://github.com/heroiclabs/nakama/blob/master/LICENSE"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://github.com/heroiclabs/nakama/blob/master/LICENSE","open_source":true},{"id":"colyseus","name":"Colyseus","category":"多人联机","type":"开源框架（Node.js/TypeScript）","purpose":"Node.js 权威服务器联机框架：房间制状态同步，客户端 SDK 覆盖 Unity/Godot/网页，写房间逻辑即写游戏。","aliases":["Colyseus","Node.js 游戏服务器","房间同步框架"],"engines":["服务器 TypeScript/JavaScript；客户端 Unity/Godot/JS 等"],"scenarios":"网页游戏与小型多人游戏（.io 类、回合制、合作）快速搭建权威服务器；状态 schema 自动同步。","limitation":"Node 单线程模型下高频物理同步性能有限；大规模需自行分房间/分进程与运维。","official_url":"https://colyseus.io/","compatibility":"Node.js 服务器；多引擎客户端 SDK","license":"MIT","example_url":"https://docs.colyseus.io/","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/colyseus/colyseus","http_status":200,"license_from_source":"MIT","archived":false,"pushed_at":"2026-11-28T12:42:12Z","description":"⚔ Multiplayer Framework for Node.js","html_url":"https://github.com/colyseus/colyseus","official_page_status":null,"notes":"GitHub 网页直连瞬时失败，已以官方 API 元数据核验仓库存在性与许可证。","example_check":{"url":"https://docs.colyseus.io/","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://api.github.com/repos/colyseus/colyseus","https://github.com/colyseus/colyseus/blob/master/LICENSE"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://github.com/colyseus/colyseus/blob/master/LICENSE","open_source":true},{"id":"unreal-replication","name":"Unreal 网络同步（Replication）","category":"多人联机","type":"引擎内置功能","purpose":"Unreal 内置权威服务器同步：属性 Replication、RPC、移动预测，3A 级联机基础设施。","aliases":["UE 联机","Replication","UE 网络同步","虚幻多人"],"engines":["Unreal Engine 5.x"],"scenarios":"UE 联机项目默认且几乎唯一合理选择：与 CharacterMovement、GAS 等深度耦合，经过 Fortnite 验证。","limitation":"带宽与相关性（relevancy）调优门槛高；专用服务器构建与部署需自行搭建流程。","official_url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/networking-and-multiplayer-in-unreal-engine","compatibility":"UE4 / UE5","license":"随 Unreal 引擎许可（EULA）","example_url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/networking-overview-for-unreal-engine","verification":{"date":"2026-12-02","method":"官方网页 HTTP 核验","checked_url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/networking-and-multiplayer-in-unreal-engine","http_status":200,"title":"Networking and Multiplayer in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community","example_check":{"url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/networking-overview-for-unreal-engine","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://dev.epicgames.com/documentation/en-us/unreal-engine/networking-and-multiplayer-in-unreal-engine"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"","open_source":false},{"id":"unreal-pcg","name":"Unreal PCG（程序化内容生成框架）","category":"程序化生成","type":"引擎内置功能","purpose":"UE5 内置节点式程序化生成：撒点、过滤、投影到地形，批量摆放植被/建筑/关卡元素。","aliases":["PCG","UE 程序化生成","Procedural Content Generation","虚幻 PCG"],"engines":["Unreal Engine 5.2+"],"scenarios":"开放世界/大场景的环境布置自动化：规则图驱动，改参数即重生成，与 World Partition 配合。","limitation":"5.2 起才可用且迭代快，版本间 API 有变化；复杂逻辑仍需自定义 C++/蓝图节点。","official_url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/procedural-content-generation-overview","compatibility":"UE 5.2+","license":"随 Unreal 引擎许可（EULA）","example_url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/procedural-content-generation-quick-start-in-unreal-engine","verification":{"date":"2026-12-02","method":"官方网页 HTTP 核验","checked_url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/procedural-content-generation-overview","http_status":200,"title":"","example_check":{"url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/procedural-content-generation-quick-start-in-unreal-engine","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://dev.epicgames.com/documentation/en-us/unreal-engine/procedural-content-generation-overview"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"","open_source":false},{"id":"wavefunctioncollapse","name":"WaveFunctionCollapse（WFC）","category":"程序化生成","type":"开源算法参考实现","purpose":"约束求解式程序化生成：从样例学习相邻规则，生成风格一致的关卡/纹理/城市布局。","aliases":["WFC","波函数坍缩","mxgmn","程序化关卡生成"],"engines":["算法参考（C#）；各引擎有移植（Unity/Godot/JS）"],"scenarios":"想要「看起来像手工做的」程序化地图：给一小块样例，自动生成大地图；也用于纹理合成。","limitation":"原版是研究性参考实现而非生产库，需自行移植/优化；约束矛盾时需回溯策略，大地图生成耗时。","official_url":"https://github.com/mxgmn/WaveFunctionCollapse","compatibility":"参考实现 C#；社区移植多语言","license":"MIT","example_url":"https://github.com/mxgmn/WaveFunctionCollapse/blob/master/README.md","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/mxgmn/WaveFunctionCollapse","http_status":200,"license_from_source":null,"archived":false,"pushed_at":"2026-10-15T12:21:27Z","description":"Bitmap & tilemap generation from a single example with the help of ideas from quantum mechanics","html_url":"https://github.com/mxgmn/WaveFunctionCollapse","official_page_status":null,"notes":"仓库 LICENSE 文件核验为 MIT（Copyright 2016 Maxim Gumin）。 GitHub 网页直连瞬时失败，已以官方 API 元数据核验仓库存在性与许可证。 示例链接首轮瞬时失败，二次核验 HTTP 200。","example_check":{"url":"https://github.com/mxgmn/WaveFunctionCollapse/blob/master/README.md","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://api.github.com/repos/mxgmn/WaveFunctionCollapse","https://github.com/mxgmn/WaveFunctionCollapse/blob/master/LICENSE"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://github.com/mxgmn/WaveFunctionCollapse/blob/master/LICENSE","open_source":true},{"id":"fastnoiselite","name":"FastNoiseLite","category":"程序化生成","type":"开源库（多语言，Godot 内置）","purpose":"单头文件噪声库：Perlin/Simplex/Cellular/分形等，地形高度图、洞穴、纹理程序化生成的基础原料。","aliases":["FastNoiseLite","FastNoise","噪声库","Perlin 噪声"],"engines":["C/C++/C#/GLSL/HLSL 等；Godot 内置同名类"],"scenarios":"地形/洞穴/云层/矿物分布等噪声驱动生成；Godot 里直接用 FastNoiseLite 类，无需引库。","limitation":"只产噪声不做「关卡逻辑」，洞穴连通性、可玩性约束需自己叠加算法。","official_url":"https://github.com/Auburn/FastNoiseLite","compatibility":"多语言单文件；Godot 4.x 内置","license":"MIT","example_url":"https://github.com/Auburn/FastNoiseLite/tree/master/Cpp","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/Auburn/FastNoiseLite","http_status":200,"license_from_source":"MIT","archived":false,"pushed_at":"2026-10-17T21:55:56Z","description":"Fast Portable Noise Library - C# C++ C Java HLSL GLSL JavaScript Rust Go ","html_url":"https://github.com/Auburn/FastNoiseLite","official_page_status":null,"notes":"GitHub 网页直连瞬时失败，已以官方 API 元数据核验仓库存在性与许可证。 示例链接首轮瞬时失败，二次核验 HTTP 200。","example_check":{"url":"https://github.com/Auburn/FastNoiseLite/tree/master/Cpp","status":200}},"sources":["https://github.com/godotengine/awesome-godot","https://github.com/ellisonleao/magictools","https://api.github.com/repos/Auburn/FastNoiseLite","https://github.com/Auburn/FastNoiseLite/blob/master/LICENSE"],"discovered_via":["https://github.com/godotengine/awesome-godot","https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://github.com/Auburn/FastNoiseLite/blob/master/LICENSE","open_source":true},{"id":"renderdoc","name":"RenderDoc","category":"调试与性能分析","type":"开源工具（帧调试器）","purpose":"开源图形帧调试器：抓一帧逐 draw call 查看管线状态、纹理与着色器，定位渲染 bug 的标准工具。","aliases":["RenderDoc","帧调试","图形调试器","抓帧"],"engines":["引擎无关（Vulkan/D3D12/OpenGL；支持 Godot/Unity/Unreal 抓帧）"],"scenarios":"画面异常（黑屏、闪烁、错误混合）或想理解引擎渲染管线时；免费且跨平台。","limitation":"不支持 Metal（macOS/iOS 需用 Xcode GPU 工具）；抓帧分析需要图形 API 基础知识。","official_url":"https://github.com/baldurk/renderdoc","compatibility":"Windows/Linux/Android；Vulkan/D3D12/OpenGL","license":"MIT","example_url":"https://renderdoc.org/docs/getting_started/quick_start.html","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/baldurk/renderdoc","http_status":200,"license_from_source":"MIT","archived":false,"pushed_at":"2026-12-02T09:01:47Z","description":"RenderDoc is a stand-alone graphics debugging tool.","html_url":"https://github.com/baldurk/renderdoc","official_page_status":200,"example_check":{"url":"https://renderdoc.org/docs/getting_started/quick_start.html","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://api.github.com/repos/baldurk/renderdoc","https://github.com/baldurk/renderdoc/blob/v1.x/LICENSE.md"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://github.com/baldurk/renderdoc/blob/v1.x/LICENSE.md","open_source":true},{"id":"unity-profiler","name":"Unity Profiler","category":"调试与性能分析","type":"引擎内置功能","purpose":"Unity 内置性能分析：CPU/内存/渲染/物理逐帧耗时，Deep Profiling 与真机远程分析。","aliases":["Unity Profiler","Unity 性能分析","Profiler 窗口"],"engines":["Unity"],"scenarios":"Unity 项目卡顿定位第一站：Timeline 视图看主线程/渲染线程/Job 分布，配合 Profile Analyzer 包对比帧。","limitation":"Deep Profiling 本身开销大、数据失真；GC Alloc 细节与原生内存需配合 Memory Profiler 包。","official_url":"https://docs.unity3d.com/Manual/Profiler.html","compatibility":"Unity 全版本","license":"Unity 官方（随引擎）","example_url":"https://docs.unity3d.com/Manual/ProfilerWindow.html","verification":{"date":"2026-12-02","method":"官方网页 HTTP 核验","checked_url":"https://docs.unity3d.com/Manual/Profiler.html","http_status":200,"title":"Unity Profiler • Optimization • 6000.6 • Unity Editor","example_check":{"url":"https://docs.unity3d.com/Manual/ProfilerWindow.html","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://docs.unity3d.com/Manual/Profiler.html"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"","open_source":false},{"id":"unreal-insights","name":"Unreal Insights","category":"调试与性能分析","type":"引擎内置功能","purpose":"Unreal 官方性能追踪分析器：CPU/GPU/帧时间/加载/网络 trace，会话式对比定位瓶颈。","aliases":["Unreal Insights","UE 性能分析","Trace","虚幻 Insights"],"engines":["Unreal Engine 5.x"],"scenarios":"UE 项目卡顿、加载慢、网络问题的官方分析入口；配合 stat 命令与 CSV Profiler 使用。","limitation":"trace 通道需启动参数开启，数据量大；学习曲线高于简单 stat 命令。","official_url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-insights-in-unreal-engine","compatibility":"UE 4.25+ / UE5","license":"随 Unreal 引擎许可（EULA）","example_url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-insights-in-unreal-engine","verification":{"date":"2026-12-02","method":"官方网页 HTTP 核验","checked_url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-insights-in-unreal-engine","http_status":null,"title":"","example_check":{"url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-insights-in-unreal-engine","status":"与官方入口相同，已核验"}},"sources":["https://github.com/ellisonleao/magictools","https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-insights-in-unreal-engine"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"","open_source":false},{"id":"stats-js","name":"stats.js","category":"调试与性能分析","type":"开源库（JavaScript）","purpose":"网页端轻量性能监视面板：FPS/帧耗时/内存一行接入，three.js 等示例的标配小窗。","aliases":["stats.js","FPS 监视","网页性能面板","mrdoob stats"],"engines":["JavaScript（浏览器）"],"scenarios":"网页游戏开发期快速看帧率与内存趋势；体积极小，AI 集成零成本。","limitation":"只有基础指标，无火焰图/逐函数分析；深度排查需浏览器 DevTools Performance 面板。","official_url":"https://github.com/mrdoob/stats.js","compatibility":"浏览器","license":"MIT","example_url":"https://mrdoob.github.io/stats.js/","verification":{"date":"2026-12-02","method":"GitHub API（官方仓库元数据）","checked_url":"https://api.github.com/repos/mrdoob/stats.js","http_status":200,"license_from_source":"MIT","archived":false,"pushed_at":"2024-10-11T03:59:02Z","description":"JavaScript Performance Monitor","html_url":"https://github.com/mrdoob/stats.js","official_page_status":200,"example_check":{"url":"https://mrdoob.github.io/stats.js/","status":200}},"sources":["https://github.com/ellisonleao/magictools","https://api.github.com/repos/mrdoob/stats.js","https://github.com/mrdoob/stats.js/blob/master/LICENSE"],"discovered_via":["https://github.com/ellisonleao/magictools"],"verified_at":"2026-12-02","license_url":"https://github.com/mrdoob/stats.js/blob/master/LICENSE","open_source":true},{"id":"flight-godot","name":"Godot 3D Flight Controls","category":"飞行与群集","type":"开源示例","purpose":"控制角色在三维空间自由转向，适合街机风格的飞行操作。","aliases":["自由飞行","角色飞行","空中转向","星狐"],"engines":["Godot"],"scenarios":"想做街机式自由飞行，先运行模板再替换角色模型","limitation":"需要自行设计起飞、落地和滑翔规则","official_url":"https://github.com/UtMan88/Godot3DFlightControls","example_url":"","demo_url":"","license":"MIT","compatibility":"Godot","sources":["https://github.com/UtMan88/Godot3DFlightControls","https://github.com/UtMan88/Godot3DFlightControls/blob/main/LICENSE"],"verified_at":"2026-12-03","verification":{"method":"项目仓库、README 与许可声明"},"license_url":"https://github.com/UtMan88/Godot3DFlightControls/blob/main/LICENSE","open_source":true},{"id":"aircraft-godot","name":"Godot Aircraft","category":"飞行与群集","type":"开源插件","purpose":"用机翼、螺旋桨和旋翼节点模拟飞机或直升机","aliases":["直升机","飞机","起飞","航模","旋翼"],"engines":["Godot"],"scenarios":"把插件放入 addons，再给机体配置飞行部件","limitation":"需要配置机体与各部件参数","official_url":"https://github.com/wmigor/godot-aircraft-plugin","example_url":"","demo_url":"","license":"MIT","compatibility":"Godot","sources":["https://github.com/wmigor/godot-aircraft-plugin","https://github.com/wmigor/godot-aircraft-plugin/blob/main/LICENSE"],"verified_at":"2026-12-03","verification":{"method":"项目仓库、README 与许可声明"},"license_url":"https://github.com/wmigor/godot-aircraft-plugin/blob/main/LICENSE","open_source":true},{"id":"aircraft-unity","name":"Aircraft Physics","category":"飞行与群集","type":"开源示例","purpose":"模拟固定翼飞机的升力与空气动力","aliases":["飞机","固定翼","滑翔机","空气动力学"],"engines":["Unity"],"scenarios":"适合调试机翼和操纵面，先看示例机体","limitation":"要自己设计输入和镜头","official_url":"https://github.com/gasgiant/Aircraft-Physics","example_url":"","demo_url":"","license":"MIT","compatibility":"Unity","sources":["https://github.com/gasgiant/Aircraft-Physics","https://github.com/gasgiant/Aircraft-Physics/blob/master/LICENSE"],"verified_at":"2026-12-03","verification":{"method":"项目仓库、README 与许可声明"},"license_url":"https://github.com/gasgiant/Aircraft-Physics/blob/master/LICENSE","open_source":true},{"id":"mouse-flight","name":"Mouse Flight","category":"飞行与群集","type":"开源示例","purpose":"让飞机跟随鼠标指向转弯","aliases":["鼠标飞行","飞机","转弯"],"engines":["Unity"],"scenarios":"从示例场景拆出指向与转向控制","limitation":"飞行手感取决于自己的机体控制器","official_url":"https://github.com/brihernandez/MouseFlight","example_url":"","demo_url":"","license":"MIT","compatibility":"Unity","sources":["https://github.com/brihernandez/MouseFlight","https://github.com/brihernandez/MouseFlight/blob/master/LICENSE"],"verified_at":"2026-12-03","verification":{"method":"项目仓库、README 与许可声明"},"license_url":"https://github.com/brihernandez/MouseFlight/blob/master/LICENSE","open_source":true},{"id":"fly-js","name":"Three.js FlyControls","category":"飞行与群集","type":"开源示例","purpose":"用键鼠控制相机在三维场景里自由飞行、侧移和翻滚","aliases":["自由飞行","飞行视角","漫游","飞行相机"],"engines":["网页 JavaScript"],"scenarios":"先打开地球演示，再把 FlyControls 接到相机","limitation":"角色动画和空气动力需要另做","official_url":"https://github.com/mrdoob/three.js","example_url":"https://threejs.org/docs/pages/FlyControls.html","demo_url":"https://threejs.org/examples/misc_controls_fly.html","license":"MIT","compatibility":"网页 JavaScript","sources":["https://github.com/mrdoob/three.js","https://threejs.org/docs/pages/FlyControls.html","https://threejs.org/examples/misc_controls_fly.html","https://github.com/mrdoob/three.js/blob/dev/LICENSE"],"verified_at":"2026-12-03","verification":{"method":"项目仓库、README 与许可声明"},"license_url":"https://github.com/mrdoob/three.js/blob/dev/LICENSE","open_source":true},{"id":"birds-js","name":"Three.js 鸟群示例","category":"飞行与群集","type":"开源示例","purpose":"在浏览器中模拟一群鸟一起飞翔、转向和保持距离","aliases":["鸟群","群飞","鸟类","群集","鱼群","flocking","boids"],"engines":["网页 JavaScript"],"scenarios":"打开在线演示，观察群体参数对运动的影响","limitation":"需要支持示例所用 GPU 计算能力的设备","official_url":"https://github.com/mrdoob/three.js","example_url":"","demo_url":"https://threejs.org/examples/webgl_gpgpu_birds.html","license":"MIT","compatibility":"网页 JavaScript","sources":["https://github.com/mrdoob/three.js","https://threejs.org/examples/webgl_gpgpu_birds.html","https://github.com/mrdoob/three.js/blob/dev/LICENSE"],"verified_at":"2026-12-03","verification":{"method":"项目仓库、README 与许可声明"},"license_url":"https://github.com/mrdoob/three.js/blob/dev/LICENSE","open_source":true},{"id":"boids-godot","name":"Boids 2D","category":"飞行与群集","type":"开源示例","purpose":"让二维鸟群聚拢、保持间距并朝相近方向飞翔","aliases":["鸟群","群飞","鱼群","群集","flocking"],"engines":["Godot 4.3"],"scenarios":"在 Godot 中导入 boids 项目观察群集算法","limitation":"三维运动需要改写向量逻辑","official_url":"https://github.com/nielsvaes/boids2D","example_url":"","demo_url":"","license":"Apache-2.0","compatibility":"Godot 4.3","sources":["https://github.com/nielsvaes/boids2D","https://github.com/nielsvaes/boids2D/blob/main/LICENSE"],"verified_at":"2026-12-03","verification":{"method":"项目仓库、README 与许可声明"},"license_url":"https://github.com/nielsvaes/boids2D/blob/main/LICENSE","open_source":true},{"id":"water2","name":"2D Pixel Water","category":"动画与特效","type":"开源示例","purpose":"制作二维像素水面和移动时的水迹","aliases":["像素水面","水波","涟漪","水迹"],"engines":["Godot 4.4 Mono"],"scenarios":"打开示例场景，查看水面与尾迹材质","limitation":"复用前核对 Mono 环境和场景依赖","official_url":"https://github.com/jess-hammer/2d-pixel-water-shader-godot","example_url":"","demo_url":"","license":"MIT","compatibility":"Godot 4.4 Mono","sources":["https://github.com/jess-hammer/2d-pixel-water-shader-godot","https://github.com/jess-hammer/2d-pixel-water-shader-godot/blob/main/LICENSE"],"verified_at":"2026-12-03","verification":{"method":"项目仓库、README 与许可声明"},"license_url":"https://github.com/jess-hammer/2d-pixel-water-shader-godot/blob/main/LICENSE","open_source":true},{"id":"water3","name":"Pixelated Water Shader","category":"动画与特效","type":"开源示例","purpose":"制作像素风海面、浪花和漂浮效果","aliases":["海洋","像素水面","浮力","泡沫","波浪"],"engines":["Godot 4"],"scenarios":"在细分平面上试顶点波浪与泡沫","limitation":"网格细分和方向会影响效果","official_url":"https://github.com/taillight-games/godot-4-pixelated-water-shader","example_url":"","demo_url":"","license":"MIT","compatibility":"Godot 4","sources":["https://github.com/taillight-games/godot-4-pixelated-water-shader","https://github.com/taillight-games/godot-4-pixelated-water-shader/blob/main/LICENSE"],"verified_at":"2026-12-03","verification":{"method":"项目仓库、README 与许可声明"},"license_url":"https://github.com/taillight-games/godot-4-pixelated-water-shader/blob/main/LICENSE","open_source":true},{"id":"ocean","name":"Three.js Ocean","category":"动画与特效","type":"开源示例","purpose":"实时渲染三维海面和天空","aliases":["海洋","海面","水面","水波"],"engines":["网页 JavaScript"],"scenarios":"先运行海洋示例再拆取水面材质","limitation":"偏写实的水面，移动端需测试帧率","official_url":"https://github.com/mrdoob/three.js","example_url":"","demo_url":"https://threejs.org/examples/webgl_shaders_ocean.html","license":"MIT","compatibility":"网页 JavaScript","sources":["https://github.com/mrdoob/three.js","https://threejs.org/examples/webgl_shaders_ocean.html","https://github.com/mrdoob/three.js/blob/dev/LICENSE"],"verified_at":"2026-12-03","verification":{"method":"项目仓库、README 与许可声明"},"license_url":"https://github.com/mrdoob/three.js/blob/dev/LICENSE","open_source":true},{"id":"trail","name":"Godot Trail System","category":"动画与特效","type":"开源插件","purpose":"给移动物体加可调颜色和宽度的带状拖尾","aliases":["拖尾","刀光","拖影","光带"],"engines":["Godot"],"scenarios":"适合轨迹和挥动弧线，先看示例节点","limitation":"二维能力较少，导入前核对引擎版本","official_url":"https://github.com/OBKF/Godot-Trail-System","example_url":"","demo_url":"","license":"MIT","compatibility":"Godot","sources":["https://github.com/OBKF/Godot-Trail-System","https://github.com/OBKF/Godot-Trail-System/blob/master/LICENSE"],"verified_at":"2026-12-03","verification":{"method":"项目仓库、README 与许可声明"},"license_url":"https://github.com/OBKF/Godot-Trail-System/blob/master/LICENSE","open_source":true},{"id":"ghost","name":"Saltmire Trail","category":"动画与特效","type":"开源插件","purpose":"角色冲刺时留下逐渐消失的二维残影","aliases":["残影","拖尾","冲刺","闪避","拖影"],"engines":["Godot 4"],"scenarios":"用于闪避或高速移动的精灵","limitation":"适合离散残影，连续光带可看 Trail System","official_url":"https://github.com/saltmire/saltmire-trail","example_url":"","demo_url":"","license":"MIT","compatibility":"Godot 4","sources":["https://github.com/saltmire/saltmire-trail","https://github.com/saltmire/saltmire-trail/blob/master/LICENSE.txt"],"verified_at":"2026-12-03","verification":{"method":"项目仓库、README 与许可声明"},"license_url":"https://github.com/saltmire/saltmire-trail/blob/master/LICENSE.txt","open_source":true},{"id":"drei","name":"Drei Trail","category":"动画与特效","type":"开源库","purpose":"让运动物体在三维空间留下连续拖尾","aliases":["拖尾","刀光","轨迹","光带"],"engines":["网页 React Three Fiber"],"scenarios":"在 React Three Fiber 场景里试用 Trail 组件","limitation":"依赖 React Three Fiber","official_url":"https://github.com/pmndrs/drei","example_url":"https://drei.docs.pmnd.rs/abstractions/trail","demo_url":"","license":"MIT","compatibility":"网页 React Three Fiber","sources":["https://github.com/pmndrs/drei","https://drei.docs.pmnd.rs/abstractions/trail","https://github.com/pmndrs/drei/blob/master/LICENSE"],"verified_at":"2026-12-03","verification":{"method":"项目仓库、README 与许可声明"},"license_url":"https://github.com/pmndrs/drei/blob/master/LICENSE","open_source":true},{"id":"pixi","name":"PixiJS Filters","category":"动画与特效","type":"开源库","purpose":"给精灵加描边、发光、像素化和扭曲滤镜","aliases":["描边","外发光","像素化","故障风","滤镜"],"engines":["网页 PixiJS"],"scenarios":"适合角色高亮和画面风格化","limitation":"滤镜版本需匹配 PixiJS 主版本","official_url":"https://github.com/pixijs/filters","example_url":"","demo_url":"","license":"MIT","compatibility":"网页 PixiJS","sources":["https://github.com/pixijs/filters","https://github.com/pixijs/filters/blob/main/LICENSE"],"verified_at":"2026-12-03","verification":{"method":"项目仓库、README 与许可声明"},"license_url":"https://github.com/pixijs/filters/blob/main/LICENSE","open_source":true},{"id":"postfx","name":"Post Processing","category":"动画与特效","type":"开源库","purpose":"给三维场景加入辉光、轮廓和景深后处理","aliases":["辉光","泛光","bloom","描边","景深","后处理"],"engines":["网页 Three.js"],"scenarios":"把效果接到渲染管线中","limitation":"全屏效果叠加会增加绘制开销","official_url":"https://github.com/pmndrs/postprocessing","example_url":"","demo_url":"","license":"Zlib","compatibility":"网页 Three.js","sources":["https://github.com/pmndrs/postprocessing","https://github.com/pmndrs/postprocessing/blob/main/LICENSE.md"],"verified_at":"2026-12-03","verification":{"method":"项目仓库、README 与许可声明"},"license_url":"https://github.com/pmndrs/postprocessing/blob/main/LICENSE.md","open_source":true},{"id":"phantom","name":"Phantom Camera","category":"镜头与画面","type":"开源插件","purpose":"让镜头跟随角色，在多个机位间平滑切换或震动","aliases":["相机","摄像机","跟随","镜头切换","震屏","屏幕抖动"],"engines":["Godot 4"],"scenarios":"适合横版跟随、过场和受击震屏","limitation":"需要配置跟随目标与相机节点","official_url":"https://github.com/ramokz/phantom-camera","example_url":"","demo_url":"","license":"MIT","compatibility":"Godot 4","sources":["https://github.com/ramokz/phantom-camera","https://github.com/ramokz/phantom-camera/blob/main/LICENSE"],"verified_at":"2026-12-03","verification":{"method":"项目仓库、README 与许可声明"},"license_url":"https://github.com/ramokz/phantom-camera/blob/main/LICENSE","open_source":true},{"id":"gloot","name":"GLoot","category":"背包与物品","type":"开源插件","purpose":"管理物品栏、格子背包和装备槽","aliases":["背包","装备栏","道具","格子","物品栏"],"engines":["Godot 4.4+"],"scenarios":"适合有堆叠或容量规则的背包","limitation":"大版本之间需核对数据格式","official_url":"https://github.com/peter-kish/gloot","example_url":"","demo_url":"","license":"MIT","compatibility":"Godot 4.4+","sources":["https://github.com/peter-kish/gloot","https://github.com/peter-kish/gloot/blob/master/LICENSE"],"verified_at":"2026-12-03","verification":{"method":"项目仓库、README 与许可声明"},"license_url":"https://github.com/peter-kish/gloot/blob/master/LICENSE","open_source":true},{"id":"inventory","name":"Expresso Inventory System","category":"背包与物品","type":"开源插件","purpose":"管理堆叠物品、箱子和掉落拾取","aliases":["背包","拾取","掉落","宝箱","物品栏"],"engines":["Godot"],"scenarios":"先运行带箱子的示例，再接自己的 UI","limitation":"下载时区分原生源码与编译好的插件分支","official_url":"https://github.com/expressobits/inventory-system","example_url":"","demo_url":"","license":"MIT","compatibility":"Godot","sources":["https://github.com/expressobits/inventory-system","https://github.com/expressobits/inventory-system/blob/main/LICENSE"],"verified_at":"2026-12-03","verification":{"method":"项目仓库、README 与许可声明"},"license_url":"https://github.com/expressobits/inventory-system/blob/main/LICENSE","open_source":true},{"id":"pixelorama","name":"Pixelorama","category":"素材制作","type":"开源工具","purpose":"绘制像素角色、逐帧动画和精灵表","aliases":["像素画","精灵图","帧动画","像素编辑器","sprite"],"engines":["独立工具"],"scenarios":"适合自己画走路、扇翅等动作","limitation":"导出后需在引擎里配置帧率和切片","official_url":"https://github.com/Orama-Interactive/Pixelorama","example_url":"","demo_url":"","license":"MIT","compatibility":"独立工具","sources":["https://github.com/Orama-Interactive/Pixelorama","https://github.com/Orama-Interactive/Pixelorama/blob/master/LICENSE"],"verified_at":"2026-12-03","verification":{"method":"项目仓库、README 与许可声明"},"license_url":"https://github.com/Orama-Interactive/Pixelorama/blob/master/LICENSE","open_source":true},{"id":"kenney","name":"Kenney 3D Platformer","category":"素材制作","type":"开源示例","purpose":"复用带二段跳、金币和移动镜头的三维平台跳跃模板","aliases":["金币","二段跳","平台跳跃","模型","素材"],"engines":["Godot 4.6"],"scenarios":"可拆用角色模型、精灵和音效","limitation":"脚本依赖 Godot，素材可单独取用","official_url":"https://github.com/KenneyNL/Starter-Kit-3D-Platformer","example_url":"","demo_url":"","license":"MIT（模板代码）；CC0（精灵、模型、音效）","compatibility":"Godot 4.6","sources":["https://github.com/KenneyNL/Starter-Kit-3D-Platformer","https://github.com/KenneyNL/Starter-Kit-3D-Platformer/blob/main/LICENSE.md","https://github.com/KenneyNL/Starter-Kit-3D-Platformer#license"],"verified_at":"2026-12-03","verification":{"method":"项目仓库、README 与许可声明"},"license_url":"https://github.com/KenneyNL/Starter-Kit-3D-Platformer#license","open_source":true},{"id":"jsfxr","name":"jsfxr","category":"音频","type":"开源工具","purpose":"生成复古街机风格的短音效","aliases":["8bit","音效生成","金币声音","电子音"],"engines":["网页 JavaScript"],"scenarios":"在网页调出拾取、跳跃或爆炸声","limitation":"适合短音效，配乐需要其他工具","official_url":"https://github.com/chr15m/jsfxr","example_url":"","demo_url":"https://sfxr.me/","license":"Unlicense","compatibility":"网页 JavaScript","sources":["https://github.com/chr15m/jsfxr","https://sfxr.me/","https://github.com/chr15m/jsfxr/blob/master/UNLICENSE"],"verified_at":"2026-12-03","verification":{"method":"项目仓库、README 与许可声明"},"license_url":"https://github.com/chr15m/jsfxr/blob/master/UNLICENSE","open_source":true},{"id":"rot","name":"rot.js","category":"程序化生成","type":"开源库","purpose":"生成随机地下城，计算格子视野和路径","aliases":["随机地图","迷宫","地牢","roguelike","战争迷雾"],"engines":["网页 JavaScript"],"scenarios":"适合回合制地牢和文字冒险","limitation":"需要自己接入画面与玩法规则","official_url":"https://github.com/ondras/rot.js","example_url":"","demo_url":"","license":"BSD-3-Clause","compatibility":"网页 JavaScript","sources":["https://github.com/ondras/rot.js","https://github.com/ondras/rot.js/blob/master/license.txt"],"verified_at":"2026-12-03","verification":{"method":"项目仓库、README 与许可声明"},"license_url":"https://github.com/ondras/rot.js/blob/master/license.txt","open_source":true},{"id":"yuka","name":"Yuka","category":"NPC 行为","type":"开源库","purpose":"给角色添加追逐、逃离、群集和转向行为","aliases":["追踪","逃跑","鱼群","群集","steering"],"engines":["网页 JavaScript"],"scenarios":"适合把自主移动接入已有渲染框架","limitation":"要自行同步逻辑实体与画面","official_url":"https://github.com/Mugen87/yuka","example_url":"","demo_url":"","license":"MIT","compatibility":"网页 JavaScript","sources":["https://github.com/Mugen87/yuka","https://github.com/Mugen87/yuka/blob/master/LICENSE"],"verified_at":"2026-12-03","verification":{"method":"项目仓库、README 与许可声明"},"license_url":"https://github.com/Mugen87/yuka/blob/master/LICENSE","open_source":true},{"id":"phaser","name":"Phaser","category":"角色控制与寻路","type":"开源库","purpose":"搭建包含精灵、输入和物理的二维网页小游戏","aliases":["网页小游戏","h5","横版","游戏框架"],"engines":["网页 JavaScript"],"scenarios":"适合从空项目制作横版或俯视游戏","limitation":"采用框架自己的场景生命周期","official_url":"https://github.com/phaserjs/phaser","example_url":"","demo_url":"","license":"MIT","compatibility":"网页 JavaScript","sources":["https://github.com/phaserjs/phaser","https://github.com/phaserjs/phaser/blob/master/LICENSE.md"],"verified_at":"2026-12-03","verification":{"method":"项目仓库、README 与许可声明"},"license_url":"https://github.com/phaserjs/phaser/blob/master/LICENSE.md","open_source":true}]};
+</script>
+<script>
+/* 游戏开发零件库 · 纯前端应用（无后端、无外部依赖）
+   数据来源：第一轮核验的 catalog.json（构建时内联为 window.CATALOG） */
+(function () {
+"use strict";
+/* SECTION: data-prep */
+var CAT = window.CATALOG;
+var ENTRIES = CAT.entries;
+var BY_ID = {};
+ENTRIES.forEach(function (e) { BY_ID[e.id] = e; });
+var CATS = Object.keys(CAT.meta.category_distribution);
+var CAT_DESC = {
+  "飞行与群集":"角色飞行、飞机操控与鸟群模拟",
+  "镜头与画面":"跟随、震屏与镜头切换",
+  "背包与物品":"物品管理、装备与拾取",
+  "素材制作":"像素美术与可复用模板",
+  "角色控制与寻路": "走跑跳、角色控制器、自动寻路与避障",
+  "碰撞与物理": "刚体、碰撞、关节与 2D/3D 物理模拟",
+  "地图与关卡": "瓦片地图、关卡编辑器与导入管线",
+  "对话与叙事": "分支对话、台词管理、互动小说",
+  "NPC 行为": "行为树、状态机、目标导向 AI",
+  "动画与特效": "补间、骨骼动画、粒子与特效",
+  "UI 与输入": "界面布局、手柄/键鼠/触屏输入",
+  "音频": "音效播放、混音总线、音频中间件",
+  "存档与数据": "保存加载、序列化、本地数据",
+  "多人联机": "状态同步、预测回滚、游戏后端",
+  "程序化生成": "噪声、WFC、程序化内容生成",
+  "调试与性能分析": "帧调试、性能分析、调试面板"
+};
+function engineTags(e) {
+  var s = e.engines.join(" "), t = [];
+  if (/Godot/i.test(s)) t.push("Godot");
+  if (/Unity/i.test(s)) t.push("Unity");
+  if (/Unreal|UE\b|虚幻/i.test(s)) t.push("Unreal");
+  if (/JavaScript|TypeScript|浏览器|网页|JS\b|WASM/i.test(s)) t.push("网页");
+  if (/独立工具/.test(s)) t.push("独立工具");
+  if (/引擎无关|跨引擎|多引擎|自研/i.test(s) || (!t.length && /C\+\+|Rust|C#|\.NET/i.test(s))) t.push("跨引擎/原生");
+  if (!t.length) t.push("其他");
+  return t;
+}
+function typeTag(e) {
+  var t = e.type;
+  if (e.id === "sqlite") return "公有领域";
+  if (t === "开源示例" || t === "商店插件") return t;
+  if (/自定义许可/.test(t)) return "自定义许可";
+  if (/内置/.test(t)) return "引擎内置";
+  if (/商业|中间件/.test(t)) return "商业方案";
+  if (/编辑器/.test(t)) return "编辑工具";
+  if (/导入器/.test(t)) return "开源插件";
+  if (/服务/.test(t)) return "开源服务";
+  if (/插件|集成/.test(t)) return "开源插件";
+  if (/工具/.test(t)) return "开源工具";
+  if (/库|语言|框架|数据库|算法/.test(t)) return "开源库";
+  return "其他";
+}
+ENTRIES.forEach(function (e) {
+  e._et = engineTags(e); e._tt = typeTag(e);
+  e._text = [e.name, e.aliases.join(" "), e.purpose, e.scenarios, e.limitation, e.category, e.engines.join(" "), e.type].join(" ").toLowerCase();
+});
+var TYPES = [];
+ENTRIES.forEach(function (e) { if (TYPES.indexOf(e._tt) < 0) TYPES.push(e._tt); });
+
+/* SECTION: search */
+var SYN = [
+  [["追我", "追击", "绕墙", "避开障碍", "寻路", "导航", "走迷宫", "追玩家", "自动走"], ["寻路", "导航", "navmesh", "a*", "避障", "pathfinding"]],
+  [["对话", "台词", "剧情", "叙事", "分支", "选项", "视觉小说", "编剧"], ["对话", "叙事", "分支", "台词"]],
+  [["手柄", "改键", "按键", "键位", "输入", "触屏", "摇杆", "重绑定"], ["输入", "手柄", "重绑定", "input"]],
+  [["存档", "保存", "读档", "进度", "序列化", "存盘"], ["存档", "保存", "序列化", "save"]],
+  [["联机", "多人", "联网", "同步", "匹配", "对战", "合作", "服务器"], ["联机", "多人", "同步", "网络"]],
+  [["物理", "碰撞", "弹跳", "重力", "刚体", "布娃娃"], ["物理", "碰撞", "刚体"]],
+  [["地图", "关卡", "瓦片", "tilemap", "地形编辑"], ["地图", "关卡", "瓦片", "tilemap"]],
+  [["动画", "补间", "缓动", "特效", "粒子", "骨骼"], ["动画", "补间", "特效", "粒子"]],
+  [["音效", "音乐", "音频", "混音", "声音"], ["音频", "音效", "音乐"]],
+  [["界面", "ui", "菜单", "hud", "背包", "布局"], ["ui", "界面", "布局"]],
+  [["随机地图", "程序化", "生成地形", "噪声", "随机生成", "波函数"], ["程序化", "噪声", "生成", "wfc"]],
+  [["卡顿", "帧率", "性能", "调试", "抓帧", "fps", "掉帧"], ["性能", "调试", "profiler", "帧"]],
+  [["ai", "敌人", "行为", "npc", "怪物", "巡逻"], ["行为树", "npc", "ai", "行为"]],
+  [["跳跃", "平台", "走跑跳", "角色控制", "控制器", "移动"], ["角色", "移动", "跳跃", "控制器"]]
+];
+function expand(q) {
+  var kw = [], i, j;
+  for (i = 0; i < SYN.length; i++) {
+    for (j = 0; j < SYN[i][0].length; j++) {
+      if (q.indexOf(SYN[i][0][j]) >= 0) { kw = kw.concat(SYN[i][1]); break; }
+    }
+  }
+  return kw;
+}
+function scoreEntry(e, q) {
+  var s = 0, name = e.name.toLowerCase(), i, k;
+  if (name.indexOf(q) >= 0) s += 120;
+  for (i = 0; i < e.aliases.length; i++) if (e.aliases[i].toLowerCase().indexOf(q) >= 0) { s += 80; break; }
+  if (e.purpose.toLowerCase().indexOf(q) >= 0) s += 50;
+  if (e.scenarios.toLowerCase().indexOf(q) >= 0) s += 30;
+  if (e.category.toLowerCase().indexOf(q) >= 0) s += 25;
+  if (e.engines.join(" ").toLowerCase().indexOf(q) >= 0) s += 20;
+  var kw = expand(q);
+  for (i = 0; i < kw.length; i++) {
+    k = kw[i];
+    if (name.indexOf(k) >= 0) s += 30;
+    if (e.aliases.join(" ").toLowerCase().indexOf(k) >= 0) s += 26;
+    if (e.purpose.toLowerCase().indexOf(k) >= 0) s += 18;
+    if (e.scenarios.toLowerCase().indexOf(k) >= 0) s += 10;
+    if (e.limitation.toLowerCase().indexOf(k) >= 0) s += 5;
+  }
+  return s;
+}
+// 同一个需求可以有多种实现。更具体的说法优先，避免“飞行相机”混进所有飞行方案。
+var TOPICS = [
+  ["飞翔 飞行 飞起来 飞天 飞在天上 飞上天 飞起来了 空中飞 腾空 飞行器 flight", "flight-godot fly-js mouse-flight aircraft-godot aircraft-unity unreal-character-movement birds-js boids-godot"],
+  ["飞机 驾驶飞机 航模 起飞 固定翼 飞机操控 飞行模拟 aircraft", "aircraft-godot aircraft-unity mouse-flight flight-godot"],
+  ["直升机 旋翼", "aircraft-godot"],
+  ["角色飞行 人物飞行 角色飞翔 自由飞行 御剑飞行 滑翔", "flight-godot unreal-character-movement fly-js mouse-flight"],
+  ["鸟群 群飞 群鸟 飞鸟 鸟飞 小鸟飞 鱼群 flocking boids", "birds-js boids-godot yuka"],
+  ["飞行相机 飞行视角 漫游相机", "fly-js"],
+  ["绕墙 寻路 找路 追我 追玩家 追着我 自动走 导航 避障 躲开障碍 卡墙 绕开障碍 绕过障碍 追踪玩家 追着玩家 pathfinding navmesh a星", "pathfinding-js godot-navigation unity-ai-navigation astar-pathfinding-project recast-detour yuka"],
+  ["拖尾 拖影 刀光 光带 残影 尾迹 拖出轨迹", "trail drei ghost"],
+  ["像素水面 像素水 像素风水", "water2 water3"],
+  ["水面 水波 海浪 海洋 波浪 水体 河流 海水", "water2 water3 ocean"],
+  ["漂浮 浮力 浪花", "water3"],
+  ["镜头震动 屏幕震动 震屏 抖屏 屏幕抖动 相机跟随 镜头跟随 运镜 摄像机 跟随镜头 镜头切换", "phantom"],
+  ["描边 高亮轮廓 发光 辉光 泛光 bloom", "pixi postfx"],
+  ["背包 物品栏 道具栏 装备栏 拾取 捡东西 掉落 宝箱 inventory", "gloot inventory"],
+  ["像素画 精灵图 精灵表 逐帧动画 画角色 像素编辑器", "pixelorama"],
+  ["二段跳 双跳 平台跳跃", "kenney godot-characterbody unity-kcc"],
+  ["随机地图 地牢 地下城 随机迷宫 肉鸽 roguelike", "rot wavefunctioncollapse"],
+  ["分支对话 对话框 选项分支 跟npc聊天 和npc说话 对白 对话系统 多结局", "yarn-spinner ink dialogic godot-dialogue-manager twine pixelcrushers-dialogue-system"],
+  ["音效生成 做音效 生成音效 复古音效", "jsfxr"],
+  ["粒子 爆炸特效 烟花 火焰特效", "effekseer unreal-niagara"],
+  ["怪物巡逻 行为树 敌人巡逻", "beehave limboai unreal-behavior-tree unity-behavior"],
+  ["碰撞 穿模 穿墙 物理引擎 刚体 重力 物理", "matter-js planck-js box2d rapier godot-physics-jolt jolt-physics"],
+  ["手柄改键 键位绑定 按键映射", "unity-input-system godot-control"],
+  ["掉帧 帧率 性能分析 卡顿", "stats-js unity-profiler unreal-insights renderdoc"]
+];
+function normalize(text) {
+  return text.normalize("NFKC").toLowerCase().replace(/[\s，。！？、_·-]+/g, "");
+}
+function searchEntries(query) {
+  var raw = query.normalize("NFKC").toLowerCase();
+  var license = raw.match(/\b(mit|apache(?:[- ]?2(?:\.0)?)?|gpl(?:-\d(?:\.0)?)?|bsd|zlib|unlicense|cc0)\b/);
+  if (license) raw = raw.replace(license[0], " ");
+  var platform = null;
+  var environments = [
+    [/godot\s*[34]?|戈多/, "Godot"], [/unity\s*(?:3d)?|\bu3d\b/, "Unity"],
+    [/unreal|虚幻(?:引擎)?\s*5?|\bue[45]?\b/, "Unreal"],
+    [/网页|浏览器|javascript|\bh5\b|\bweb\b|(?:^|[^a-z.])js\b/, "网页"]
+  ];
+  for (var pair of environments) {
+    if (pair[0].test(raw)) {
+      platform = pair[1];
+      raw = raw.replace(pair[0], " ");
+      break;
+    }
+  }
+  var openOnly = /开源/.test(raw);
+  var q = normalize(raw.replace(/开源|我想要|我想|我需要|有没有|帮我找|想做|实现|怎么做|如何|可以|推荐|的插件|插件|的效果|一个|功能|可以用什么|让/g, ""));
+  var topic = [], specificity = 0;
+  TOPICS.forEach(function (group) {
+    group[0].split(" ").forEach(function (word) {
+      if (q.includes(word) && word.length > specificity) {
+        topic = group[1].split(" ");
+        specificity = word.length;
+      }
+    });
+  });
+  var out = [];
+  ENTRIES.forEach(function (e) {
+    if (platform && !e._et.includes(platform)) return;
+    if (openOnly && !e.open_source) return;
+    if (license && !normalize(e.license || "").includes(normalize(license[0]))) return;
+    var name = normalize(e.name);
+    var exact = name === normalize(query) || name === q;
+    var rank = topic.indexOf(e.id);
+    var score = 0;
+    if (exact) score = 500;
+    else if (rank >= 0) score = 300 - rank;
+    else if (!q) score = 1;
+    else if (name.includes(q)) score = 200;
+    else if (e.aliases.some(alias=>normalize(alias).includes(q))) score = 150;
+    else if (!topic.length) {
+      score = scoreEntry(e, q);
+      if (!score) {
+        // 容忍自然语言中的助词和修饰语，优先完整短语，避免单字误匹配。
+        var terms = [e.name].concat(e.aliases);
+        terms.forEach(function (term) {
+          var key = normalize(term);
+          if (key.length >= 2 && q.includes(key)) score = Math.max(score, 10 + key.length);
+        });
+      }
+    }
+    if (score > 0) out.push({e:e, s:score});
+  });
+  out.sort((a,b)=>b.s-a.s);
+  return out.map(x=>x.e);
+}
+/* SECTION: dom-helpers */
+function el(tag, cls, text) {
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+function link(cls, text, href, external) {
+  var a = el("a", cls, text);
+  a.href = href;
+  if (external) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+  return a;
+}
+function toast(msg) {
+  var t = document.getElementById("toast");
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(toast._h);
+  toast._h = setTimeout(function () { t.hidden = true; }, 2200);
+}
+function pageURL(hash) {
+  return location.origin + location.pathname + (hash || location.hash || "#/");
+}
+function copyLink(hash) {
+  var url = pageURL(hash);
+  function done() { toast("链接已复制，打开即可还原当前内容"); }
+  function fallback() {
+    var ta = document.createElement("textarea");
+    ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch (err) { toast("复制失败，请手动复制地址栏链接"); }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(done, fallback);
+  } else fallback();
+}
+
+/* SECTION: compare-state */
+var picked = [];
+function togglePick(id) {
+  var i = picked.indexOf(id);
+  if (i >= 0) picked.splice(i, 1);
+  else {
+    if (picked.length >= 3) { toast("最多同时对比 3 个方案"); return false; }
+    picked.push(id);
+  }
+  renderTray(); syncChecks();
+  return true;
+}
+function renderTray() {
+  var tray = document.getElementById("tray");
+  var names = document.getElementById("tray-names");
+  names.textContent = "";
+  if (!picked.length) { tray.hidden = true; document.body.classList.remove("has-tray"); return; }
+  tray.hidden = false; document.body.classList.add("has-tray");
+  names.appendChild(el("b", null, "已选 " + picked.length + "/3："));
+  names.appendChild(document.createTextNode(picked.map(function (id) { return BY_ID[id].name; }).join("、")));
+  document.getElementById("tray-go").disabled = picked.length < 2;
+}
+function syncChecks() {
+  document.querySelectorAll("input[data-cmp]").forEach(function (cb) {
+    cb.checked = picked.indexOf(cb.dataset.cmp) >= 0;
+  });
+}
+document.getElementById("tray-go").addEventListener("click", function () {
+  if (picked.length >= 2) location.hash = "#/cmp/" + picked.join(",");
+});
+document.getElementById("tray-clear").addEventListener("click", function () {
+  picked = []; renderTray(); syncChecks();
+});
+
+/* SECTION: shared-widgets */
+function searchBox(value) {
+  var form = el("form", "searchbar");
+  var input = el("input");
+  input.type = "search"; input.placeholder = "搜玩法、库名或许可，如飞翔、Godot 背包、MIT";
+  input.setAttribute("aria-label", "搜索零件");
+  input.value = value || "";
+  var suggestions = el("datalist");
+  suggestions.id = "search-topics";
+  TOPICS.forEach(function (group) {
+    group[0].split(" ").forEach(function (word) {
+      suggestions.appendChild(el("option", null, word));
+    });
+  });
+  input.setAttribute("list", suggestions.id);
+  form.appendChild(suggestions);
+  var btn = el("button", "btn btn-primary", "搜索");
+  btn.type = "submit";
+  form.appendChild(input); form.appendChild(btn);
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var q = input.value.trim();
+    if (q) location.hash = "#/s/" + encodeURIComponent(q);
+    else {
+      input.value = "";
+      location.hash = "#/";
+    }
+  });
+  return form;
+}
+function exampleChips() {
+  var box = el("div", "examples");
+  box.appendChild(el("span", null, "试试："));
+  ["飞翔", "怪物绕墙追我", "像素水面", "背包"].forEach(function (q) {
+    var b = el("button", "chip", q); b.type = "button";
+    b.addEventListener("click", function () { location.hash = "#/s/" + encodeURIComponent(q); });
+    box.appendChild(b);
+  });
+  return box;
+}
+function badge(e) {
+  var b = el("span", "badge" + (e._tt === "商业方案" ? " biz" : e._tt === "引擎内置" ? " builtin" : ""), e._tt);
+  return b;
+}
+function metaVal(v) { return v ? v : null; }
+function metaLine(label, v) {
+  var d = el("div");
+  d.appendChild(el("b", null, label + "："));
+  if (v) d.appendChild(document.createTextNode(v));
+  else d.appendChild(el("span", "unverified", "未核实"));
+  return d;
+}
+function linksRow(e) {
+  var row = el("div", "links");
+  if (e.demo_url) row.appendChild(link("btn btn-sm", "在线演示", e.demo_url, true));
+  if (e.license_url) row.appendChild(link("btn btn-sm", "许可来源", e.license_url, true));
+  row.appendChild(link("btn btn-sm btn-primary", "官方入口", e.official_url, true));
+  if (e.example_url) row.appendChild(link("btn btn-sm", "文档 / 示例", e.example_url, true));
+  if (e.verification && e.verification.verified_entry_url && e.verification.verified_entry_url !== e.official_url)
+    row.appendChild(link("btn btn-sm", "核验入口", e.verification.verified_entry_url, true));
+  return row;
+}
+
+/* SECTION: card */
+function card(e) {
+  var c = el("article", "card");
+  var head = el("div", "card-head");
+  var h3 = el("h3"); h3.appendChild(link(null, e.name, "#/i/" + e.id));
+  head.appendChild(h3); head.appendChild(badge(e));
+  c.appendChild(head);
+  var eng = el("div", "engines");
+  e._et.forEach(function (t) { eng.appendChild(el("span", "etag", t)); });
+  c.appendChild(eng);
+  var rights = el("div", "rights", "许可 · ");
+  rights.appendChild(e.license_url ? link(null,e.license,e.license_url,true) : document.createTextNode(e.license || "待核实"));
+  c.appendChild(rights);
+  c.appendChild(el("p", "purpose", e.purpose));
+  var det = el("details");
+  var sum = el("summary", null, "展开：什么情况值得选 · 接入前要知道什么");
+  det.appendChild(sum);
+  var b1 = el("div", "dblock"); b1.appendChild(el("h4", null, "什么情况值得选")); b1.appendChild(el("p", null, e.scenarios));
+  var b2 = el("div", "dblock limit"); b2.appendChild(el("h4", null, "接入前要知道什么")); b2.appendChild(el("p", null, e.limitation));
+  det.appendChild(b1); det.appendChild(b2);
+  var mg = el("div", "meta-grid");
+  mg.appendChild(metaLine("许可证", metaVal(e.license)));
+  mg.appendChild(metaLine("兼容版本", metaVal(e.compatibility)));
+  mg.appendChild(metaLine("适用环境", e.engines.join("；")));
+  mg.appendChild(metaLine("核验日期", e.verified_at));
+  det.appendChild(mg);
+  det.appendChild(linksRow(e));
+  var vf = el("div", "srcs");
+  vf.appendChild(document.createTextNode("核验方式：" + (e.verification ? e.verification.method : "未核实")));
+  det.appendChild(vf);
+  c.appendChild(det);
+  var foot = el("div", "card-foot");
+  var lab = el("label", "cmp-label");
+  var cb = el("input"); cb.type = "checkbox"; cb.dataset.cmp = e.id;
+  cb.checked = picked.indexOf(e.id) >= 0;
+  cb.addEventListener("change", function () {
+    if (!togglePick(e.id)) cb.checked = false;
+  });
+  lab.appendChild(cb); lab.appendChild(document.createTextNode("加入对比"));
+  if (e.demo_url) foot.appendChild(link("btn btn-sm", "看演示", e.demo_url, true));
+  foot.appendChild(lab);
+  foot.appendChild(el("span", "spacer"));
+  var cp = el("button", "btn btn-sm", "复制链接"); cp.type = "button";
+  cp.addEventListener("click", function () { copyLink("#/i/" + e.id); });
+  foot.appendChild(cp);
+  foot.appendChild(link("btn btn-sm", "详情页", "#/i/" + e.id));
+  c.appendChild(foot);
+  return c;
+}
+
+/* SECTION: filters */
+function filterState() {
+  var h = location.hash, qi = h.indexOf("?");
+  var p = new URLSearchParams(qi >= 0 ? h.slice(qi + 1) : "");
+  return { engine: p.get("engine") || "", type: p.get("type") || "" };
+}
+function setFilter(key, val) {
+  var h = location.hash, qi = h.indexOf("?");
+  var base = qi >= 0 ? h.slice(0, qi) : h;
+  var p = new URLSearchParams(qi >= 0 ? h.slice(qi + 1) : "");
+  if (val) p.set(key, val); else p.delete(key);
+  var qs = p.toString();
+  location.hash = base + (qs ? "?" + qs : "");
+}
+function applyFilters(list, f) {
+  return list.filter(function (e) {
+    if (f.engine && e._et.indexOf(f.engine) < 0) return false;
+    if (f.type && e._tt !== f.type) return false;
+    return true;
+  });
+}
+function filterPanel(base, f) {
+  var panel = el("div", "filters");
+  var byType = base.filter(function (e) { return !f.engine || e._et.indexOf(f.engine) >= 0; });
+  var byEngine = base.filter(function (e) { return !f.type || e._tt === f.type; });
+  function row(label, values, counts, active, key) {
+    var r = el("div", "frow");
+    r.appendChild(el("span", "flabel", label));
+    var chips = el("div", "chips");
+    var all = el("button", "chip" + (active ? "" : " active"), "全部"); all.type = "button";
+    all.appendChild(el("span", "n", String(base.length)));
+    all.addEventListener("click", function () { setFilter(key, ""); });
+    chips.appendChild(all);
+    values.forEach(function (v) {
+      if (!counts[v]) return;
+      var b = el("button", "chip" + (active === v ? " active" : ""), v); b.type = "button";
+      b.appendChild(el("span", "n", String(counts[v])));
+      b.addEventListener("click", function () { setFilter(key, active === v ? "" : v); });
+      chips.appendChild(b);
+    });
+    r.appendChild(chips);
+    return r;
+  }
+  var ec = {}, tc = {};
+  byEngine.forEach(function (e) { e._et.forEach(function (t) { ec[t] = (ec[t] || 0) + 1; }); });
+  byType.forEach(function (e) { tc[e._tt] = (tc[e._tt] || 0) + 1; });
+  var eorder = ["Godot", "Unity", "Unreal", "网页", "跨引擎/原生", "独立工具", "其他"];
+  panel.appendChild(row("引擎", eorder, ec, f.engine, "engine"));
+  panel.appendChild(row("类型", TYPES, tc, f.type, "type"));
+  return panel;
+}
+
+/* SECTION: catalog */
+function createCatalog(app) {
+  app.textContent = "";
+  var hero = el("div", "hero");
+  hero.appendChild(el("h1", null, "你在游戏里想做什么？"));
+  var map = link("route-map", "找寻路工具 ↗", "#/s/"+encodeURIComponent("怪物绕墙追我"));
+  hero.appendChild(map);
+  hero.appendChild(searchBox(""));
+  hero.appendChild(exampleChips());
+  app.appendChild(hero);
+  var t = el("details", "directory");
+  t.open = matchMedia("(min-width: 901px)").matches;
+  t.appendChild(el("summary", null, "按任务浏览 · "+CATS.length+" 类"));
+  app.appendChild(t);
+  var grid = el("div", "catgrid");
+  CATS.forEach(function (c) {
+    var a = link("catcard", null, "#/c/" + encodeURIComponent(c));
+    var b = el("b"); b.appendChild(document.createTextNode(c));
+    b.appendChild(el("span", "n", String(CAT.meta.category_distribution[c])));
+    a.appendChild(b);
+    a.appendChild(el("span", null, CAT_DESC[c] || ""));
+    grid.appendChild(a);
+  });
+  t.appendChild(grid);
+  var results = el("section", "results");
+  app.appendChild(results);
+  return results;
+}
+
+function renderCatalog(query, category) {
+  var app = document.getElementById("app");
+  var results = app.querySelector(".results") || createCatalog(app);
+  var input = app.querySelector(".searchbar input");
+  input.value = query;
+  var directory = app.querySelector(".directory");
+  if (category && !matchMedia("(min-width: 901px)").matches) directory.open = false;
+  directory.querySelectorAll(".catcard").forEach(function (item) {
+    if (item.hash === "#/c/" + encodeURIComponent(category)) item.setAttribute("aria-current", "page");
+    else item.removeAttribute("aria-current");
+  });
+
+  var base;
+  if (query) base = searchEntries(query);
+  else if (category) base = ENTRIES.filter(e=>e.category === category);
+  else {
+    var featured = ["fly-js","pathfinding-js","water2","gloot","yarn-spinner","effekseer","matter-js"];
+    base = featured.map(id=>BY_ID[id]).filter(Boolean).concat(ENTRIES.filter(e=>!featured.includes(e.id)));
+  }
+  var f = filterState();
+  var shown = applyFilters(base, f);
+  var previous = results.querySelector(".filter-toggle");
+  var expanded = !!(f.engine || f.type || (previous && previous.getAttribute("aria-expanded") === "true" && results.dataset.scope === (query || category)));
+  results.dataset.scope = query || category;
+  results.textContent = "";
+  var head = el("div", "sec-title");
+  head.appendChild(el("h2", null, category || (query ? "搜索结果" : "全部零件")));
+  head.appendChild(el("span", "hint", shown.length+" 项"));
+  if (!query && !category) {
+    var count = ENTRIES.filter(e=>e.open_source).length;
+    head.appendChild(link("btn btn-sm", "只看开源 · "+count, "#/s/"+encodeURIComponent("开源")));
+  } else {
+    var copy = el("button", "btn btn-sm", "复制链接");
+    copy.addEventListener("click", function () { copyLink(); });
+    head.appendChild(copy);
+  }
+  var toggle = el("button", "btn btn-sm filter-toggle");
+  var panel = filterPanel(base, f);
+  panel.id = "catalog-filters";
+  toggle.setAttribute("aria-controls", panel.id);
+  function showFilters(open) {
+    panel.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.textContent = open ? "收起筛选" : "筛选";
+  }
+  showFilters(expanded);
+  toggle.addEventListener("click", function () { showFilters(panel.hidden); });
+  head.appendChild(toggle);
+  results.appendChild(head);
+  results.appendChild(panel);
+
+  if (/飞翔|飞行|飞起来/.test(query)) {
+    var related = el("div","examples");
+    ["飞机操控","鸟群","飞行相机","角色飞行"].forEach(function (word) {
+      related.appendChild(link("chip",word,"#/s/"+encodeURIComponent(word)));
+    });
+    results.appendChild(related);
+  }
+  if (!shown.length) {
+    var empty = el("div", "empty");
+    empty.appendChild(el("h3", null, "没有匹配的零件"));
+    empty.appendChild(el("p", null, "试试更短的关键词，或清空搜索框后点搜索，查看全部零件。"));
+    empty.appendChild(link("btn btn-primary", "清除搜索与筛选", "#/"));
+    results.appendChild(empty);
+    return;
+  }
+  var cards = el("div", "cards");
+  shown.forEach(e=>cards.appendChild(card(e)));
+  results.appendChild(cards);
+}
+function renderDetail(id) {
+  var e = BY_ID[id];
+  var app = document.getElementById("app");
+  app.textContent = "";
+  if (!e) { renderNotFound("条目不存在：" + id); return; }
+  var d = el("div", "detail");
+  var crumb = el("div", "crumb");
+  crumb.appendChild(link(null, "首页", "#/"));
+  crumb.appendChild(document.createTextNode(" / "));
+  crumb.appendChild(link(null, e.category, "#/c/" + encodeURIComponent(e.category)));
+  d.appendChild(crumb);
+  var head = el("div", "card-head");
+  head.appendChild(el("h1", null, e.name));
+  head.appendChild(badge(e));
+  d.appendChild(head);
+  d.appendChild(el("p", "purpose", e.purpose));
+  var eng = el("div", "engines");
+  e.engines.forEach(function (t) { eng.appendChild(el("span", "etag", t)); });
+  d.appendChild(eng);
+  var b1 = el("div", "dblock"); b1.appendChild(el("h4", null, "什么情况值得选")); b1.appendChild(el("p", null, e.scenarios));
+  var b2 = el("div", "dblock limit"); b2.appendChild(el("h4", null, "接入前要知道什么")); b2.appendChild(el("p", null, e.limitation));
+  d.appendChild(b1); d.appendChild(b2);
+  var mg = el("div", "meta-grid");
+  mg.appendChild(metaLine("类型", e.type));
+  mg.appendChild(metaLine("许可证", metaVal(e.license)));
+  mg.appendChild(metaLine("兼容版本", metaVal(e.compatibility)));
+  mg.appendChild(metaLine("俗称", e.aliases.join("、")));
+  mg.appendChild(metaLine("核验日期", e.verified_at));
+  mg.appendChild(metaLine("核验方式", e.verification ? e.verification.method : null));
+  d.appendChild(mg);
+  d.appendChild(linksRow(e));
+  if (e.verification && e.verification.notes) {
+    var nt = el("div", "dblock"); nt.appendChild(el("h4", null, "核验备注")); nt.appendChild(el("p", null, e.verification.notes));
+    d.appendChild(nt);
+  }
+  var src = el("div", "srcs");
+  src.appendChild(el("h4", null, "来源"));
+  e.sources.forEach(function (u, i) {
+    if (i) src.appendChild(document.createTextNode(" · "));
+    src.appendChild(link(null, u, u, true));
+  });
+  d.appendChild(src);
+  var foot = el("div", "card-foot");
+  var cp = el("button", "btn", "复制本条链接"); cp.type = "button";
+  cp.addEventListener("click", function () { copyLink("#/i/" + e.id); });
+  foot.appendChild(cp);
+  var pk = el("button", "btn", picked.indexOf(e.id) >= 0 ? "移出对比" : "加入对比"); pk.type = "button";
+  pk.addEventListener("click", function () { togglePick(e.id); pk.textContent = picked.indexOf(e.id) >= 0 ? "移出对比" : "加入对比"; });
+  foot.appendChild(pk);
+  foot.appendChild(link("btn", "同类方案", "#/c/" + encodeURIComponent(e.category)));
+  d.appendChild(foot);
+  app.appendChild(d);
+}
+var CMP_FIELDS = [
+  { k: "purpose", label: "能帮我做什么", key: true },
+  { k: "engines", label: "适用环境", key: true, fmt: function (e) { return e.engines.join("；"); } },
+  { k: "type", label: "方案类型", fmt: function (e) { return e._tt + " · " + e.type; } },
+  { k: "license", label: "许可证", un: true },
+  { k: "scenarios", label: "什么情况值得选" },
+  { k: "limitation", label: "接入前要知道什么", key: true },
+  { k: "compatibility", label: "兼容版本", un: true },
+  { k: "verified_at", label: "核验日期" }
+];
+function renderCompare(ids) {
+  var app = document.getElementById("app");
+  app.textContent = "";
+  var items = ids.map(function (id) { return BY_ID[id]; }).filter(Boolean);
+  if (items.length < 2) { renderNotFound("对比至少需要 2 个有效条目"); return; }
+  var head = el("div", "cmp-head");
+  head.appendChild(el("h2", null, "方案对比（" + items.length + "）"));
+  head.appendChild(el("span", "count", "最影响决定的差异排在前面"));
+  head.appendChild(el("span", "spacer"));
+  var cp = el("button", "btn btn-sm", "复制对比链接"); cp.type = "button";
+  cp.addEventListener("click", function () { copyLink(); });
+  head.appendChild(cp);
+  head.appendChild(link("btn btn-sm", "返回首页", "#/"));
+  app.appendChild(head);
+  var sameCat = items.every(function (e) { return e.category === items[0].category; });
+  if (!sameCat) app.appendChild(el("p", "count", "提示：所选条目跨分类，对比仅供参考；同类方案对比更有决策价值。"));
+  /* 桌面：表格 */
+  var scroll = el("div", "cmp-scroll");
+  var table = el("table", "cmp-table");
+  var thead = el("thead"), hr = el("tr");
+  hr.appendChild(el("th", null, "对比项"));
+  items.forEach(function (e) {
+    var th = el("th"); th.appendChild(link(null, e.name, "#/i/" + e.id));
+    hr.appendChild(th);
+  });
+  thead.appendChild(hr); table.appendChild(thead);
+  var tbody = el("tbody");
+  CMP_FIELDS.forEach(function (f) {
+    var tr = el("tr", f.key ? "row-key" : "");
+    tr.appendChild(el("th", null, f.label));
+    items.forEach(function (e) {
+      var td = el("td");
+      var v = f.fmt ? f.fmt(e) : e[f.k];
+      if (v) td.textContent = v;
+      else td.appendChild(el("span", "unverified", "未核实"));
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  var trL = el("tr");
+  trL.appendChild(el("th", null, "直达链接"));
+  items.forEach(function (e) {
+    var td = el("td");
+    td.appendChild(link("btn btn-sm btn-primary", "官方入口", e.official_url, true));
+    if (e.example_url) { td.appendChild(document.createTextNode(" ")); td.appendChild(link("btn btn-sm", "文档/示例", e.example_url, true)); }
+    trL.appendChild(td);
+  });
+  tbody.appendChild(trL);
+  table.appendChild(tbody); scroll.appendChild(table); app.appendChild(scroll);
+  /* 手机：逐条卡片，正常字号 */
+  var cards = el("div", "cmp-cards");
+  items.forEach(function (e) {
+    var box = el("div", "cmp-item");
+    box.appendChild(el("h3", null, e.name));
+    CMP_FIELDS.forEach(function (f) {
+      var fd = el("div", "cmp-field" + (f.key ? " key" : ""));
+      fd.appendChild(el("h4", null, f.label));
+      var v = f.fmt ? f.fmt(e) : e[f.k];
+      var p = el("p");
+      if (v) p.textContent = v; else p.appendChild(el("span", "unverified", "未核实"));
+      fd.appendChild(p); box.appendChild(fd);
+    });
+    box.appendChild(linksRow(e));
+    cards.appendChild(box);
+  });
+  app.appendChild(cards);
+}
+function renderNotFound(msg) {
+  var app = document.getElementById("app");
+  app.textContent = "";
+  var empty = el("div", "empty");
+  empty.appendChild(el("h3", null, "页面不存在"));
+  empty.appendChild(el("p", null, msg));
+  empty.appendChild(link("btn btn-primary", "返回首页", "#/"));
+  app.appendChild(empty);
+}
+
+/* SECTION: router */
+function route() {
+  var h = location.hash || "#/";
+  var qi = h.indexOf("?");
+  var path = qi >= 0 ? h.slice(0, qi) : h;
+  var parts = path.replace(/^#\/?/, "").split("/");
+  var view = parts[0] || "";
+  var param = parts[1] ? decodeURIComponent(parts[1]) : "";
+  if (view === "") renderCatalog("", "");
+  else if (view === "c" && CATS.includes(param)) renderCatalog("", param);
+  else if (view === "s") renderCatalog(param, "");
+  else if (view === "i") renderDetail(param);
+  else if (view === "cmp") renderCompare(param.split(",").filter(Boolean));
+  else renderNotFound("未知路径：" + path);
+  renderTray(); syncChecks();
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+document.getElementById("foot-info").textContent =
+  "" + ENTRIES.length + " 条 · 更新 " + CAT.meta.updated_at + " · 分类 " + CATS.length + " 个";
+route();
+})();
+
+</script>
+</body>
+</html>
